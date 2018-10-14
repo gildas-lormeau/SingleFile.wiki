@@ -8,6 +8,6 @@ With the options enabled by default, all these transformations are applied to th
 - HTML: Empty attributes are removed, boolean attributes are minified, unneeded white spaces in text nodes are removed, 
 sibling style (and script) tags found in the head tag are grouped together (cf. `html-minifier.js`)
 - HTML: Hidden elements are removed from the page (cf. `single-file-core.js`).
-- HTML & CSS: images with the same URL are grouped together by using CSS variable custom properties (cf. `single-file-core.js`).
+- HTML & CSS: images with the same URL are grouped together by using CSS custom properties (cf. `single-file-core.js`).
 
 All the files referenced in this page are located into `lib/single-file`.
