@@ -1,1 +1,0 @@
-All the files referenced in this page are located into `lib/single-file`.
