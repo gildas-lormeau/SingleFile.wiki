@@ -1,6 +1,6 @@
 With the options enabled by default, all these transformations are applied to the saved pages (and embedded frames):
 
-- CSS: Unused declarations and styles are removed from the page. This is done by computing the cascade and identifying rules and styles that are not applied (cf. `css-rules-matcher.js`), and removing them (cf. `css-rules-minifier.js`).
+- CSS: Unused declarations and styles are removed from the page. This is done by computing the cascade, identifying rules and styles that are not applied (cf. `css-rules-matcher.js`) and removing them (cf. `css-rules-minifier.js`).
 - CSS: Style sheets are minified before saving the page (cf. `css-minifier.js`) by using a slightly modified version of [UglifyCSS](https://github.com/fmarcia/UglifyCSS).
 - CSS: Unused fonts are removed from the page (cf. `css-fonts-minifier.js`).
 - CSS: All style sheets for medias other than "screen" and "all" are removed from the page (cf. `css-medias-minifier.js`).
