@@ -9,6 +9,6 @@ With the options enabled by default, all these transformations are applied to th
 sibling style (and script) tags found in the head tag are grouped together (cf. `html-minifier.js`)
 - HTML: Hidden elements are removed from the page (cf. `single-file-core.js`).
 - HTML: source tags and srcset attributes are removed from the page (cf. `html-alt-images.js`)
-- HTML & CSS: images with the same URL are grouped together by using CSS custom properties (cf. `single-file-core.js`).
+- HTML & CSS: Images with the same URL are grouped together by using CSS custom properties (cf. `single-file-core.js`).
 
 All the files referenced in this page are located into `lib/single-file`.
