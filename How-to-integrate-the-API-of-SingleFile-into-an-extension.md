@@ -40,7 +40,7 @@
       "extension/index.js",
       "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
       "extension/lib/core/bg/scripts.js",
-      "extension/lib/fetch/bg/fetch-resources.js",
+      "extension/lib/fetch/bg/fetch.js",
       "extension/lib/frame-tree/bg/frame-tree.js",
       "extension/lib/lazy/bg/lazy-timeout.js"
     ],
