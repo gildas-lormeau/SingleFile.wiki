@@ -16,8 +16,8 @@
         "lib/index.js",
         "extension/index.js",
         "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
-        "lib/hooks/content/content-hooks-frames.js",
         "lib/single-file/single-file-helper.js",
+        "lib/hooks/content/content-hooks-frames.js",
         "lib/frame-tree/content/content-frame-tree.js"
       ],
       "all_frames": true,
