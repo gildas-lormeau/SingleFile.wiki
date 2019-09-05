@@ -1,0 +1,71 @@
+ * Copy from SingleFile the `lib` folder, the `extension/index.js` file and the `extension/lib` folder.
+ * Create a `manifest.json` file containing the content below.
+```
+{
+  "name": "<Extension name>",
+  "author": "<Author>",
+  "version": "0.0.1",
+  "description": "<Description>",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "lib/index.js",
+        "extension/index.js",
+        "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
+        "lib/hooks/content/content-hooks-frames.js",
+        "lib/single-file/single-file-helper.js",
+        "lib/frame-tree/content/content-frame-tree.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "lib/index.js",
+        "lib/hooks/content/content-hooks.js"
+      ]
+    }
+  ],
+  "background": {
+    "scripts": [
+      "lib/index.js",
+      "extension/index.js",
+      "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
+      "extension/lib/core/bg/scripts.js",
+      "extension/lib/fetch/bg/fetch-resources.js",
+      "extension/lib/frame-tree/bg/frame-tree.js",
+      "extension/lib/lazy/bg/lazy-timeout.js"
+    ],
+    "persistent": false
+  },
+  "web_accessible_resources": [
+    "lib/hooks/content/content-hooks-web.js",
+    "lib/hooks/content/content-hooks-frames-web.js"
+  ],
+  "permissions": [
+    "activeTab",
+    "<all_urls>"
+  ],
+  "incognito": "spanning",
+  "manifest_version": 2
+}
+```
+
+ * Inject SingleFile scripts in a tab (`tabId`) by executing the code below in the background script.
+```
+await singlefile.extension.lib.core.bg.scripts.inject(tabId, options);
+```
+ * Capture the page by executing the code below in the content script of the tab.
+```
+const pageData = await singlefile.extension.getPageData(options);
+```
+   * `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
+   * `pageData` is an object having a property `content` which contains the content of the page. 
