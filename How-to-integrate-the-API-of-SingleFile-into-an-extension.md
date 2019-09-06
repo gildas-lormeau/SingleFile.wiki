@@ -61,7 +61,7 @@
 
  * Inject SingleFile scripts in a tab (`tabId`) by executing the code below in the background script.
 ```
-await singlefile.extension.lib.core.bg.scripts.inject(tabId, options);
+await singlefile.extension.injectScript(tabId, options);
 ```
  * Capture the page by executing the code below in the content script of the tab.
 ```
