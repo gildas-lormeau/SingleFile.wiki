@@ -59,13 +59,20 @@
 }
 ```
 
- * Inject SingleFile scripts in a tab (`tabId`) by executing the code below in the background script.
+ * Inject SingleFile scripts in the tab to save by executing the code below in the background script.
 ```
 await singlefile.extension.injectScript(tabId, options);
 ```
- * Capture the page by executing the code below in the content script of the tab.
+ * Arguments
+    - `tabId` is a Tab id 
+    - `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
+
+ * Capture the page by executing the code below in the content script of the tab where the Singlefile has been injected.
 ```
 const pageData = await singlefile.extension.getPageData(options);
 ```
-   * `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
-   * `pageData` is an object having a property `content` which contains the content of the page. 
+ * Arguments
+    - `tabId` is a Tab id 
+    - `options` is an object containing the options to pass to SingleFile.
+ * Return
+    - An object having a property `content` which contains the content of the page. 
