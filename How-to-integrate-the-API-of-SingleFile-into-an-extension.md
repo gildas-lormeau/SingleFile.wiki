@@ -67,7 +67,7 @@ await singlefile.extension.injectScript(tabId, options);
     - `tabId` is a Tab id 
     - `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
 
-4. Capture the page by executing the code below in the content script of the tab where the Singlefile has been injected.
+4. Capture the page by executing the code below in the content script of the tab where Singlefile has been injected.
 ```
 const pageData = await singlefile.extension.getPageData(options);
 ```
