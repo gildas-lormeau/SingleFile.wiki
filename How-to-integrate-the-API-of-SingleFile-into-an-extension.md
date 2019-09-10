@@ -63,21 +63,24 @@
 ```
 await singlefile.extension.injectScript(tabId, options);
 ```
- * Arguments
+ * arguments
     - `tabId` is a Tab id 
     - `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
- * Return
+ * return
     - A promise which is resolved once SingleFile is injected
 
 4. Capture the page by executing the code below in the content script of the tab where Singlefile has been injected.
 ```
 const pageData = await singlefile.extension.getPageData(options);
 ```
- * Arguments
+ * arguments
     - `tabId` is a Tab id 
     - `options` is an object containing the options to pass to SingleFile.
- * Return
-    - A promise which is resolved to an object having a property `content` which contains the content of the page. 
+ * return
+    - A promise which is resolved to an object containing the following properties: 
+      * `content`: HTML content of the page
+      * `title`: tile of the page
+      * `filename`: filename (if the option `filenameTemplate` is defined)
 
 5. Notes
  * You can copy the `lib` folder, the `extension/index.js` file and the `extension/lib` folder in a sub-directory of your project, e.g. `lib/singlefile/`. In this case, set the option `basePath` to `lib/singlefile/` when calling `singlefile.extension.injectScript`.
