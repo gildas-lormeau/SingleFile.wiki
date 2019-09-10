@@ -78,3 +78,6 @@ const pageData = await singlefile.extension.getPageData(options);
     - `options` is an object containing the options to pass to SingleFile.
  * Return
     - A promise which is resolved to an object having a property `content` which contains the content of the page. 
+
+5. Notes
+ * You can copy the `lib` folder, the `extension/index.js` file and the `extension/lib` folder in a sub-directory of your project, e.g. `lib/singlefile/`. In this case, set the option `basePath` to `lib/singlefile/`.
