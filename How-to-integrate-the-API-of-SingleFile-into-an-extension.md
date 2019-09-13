@@ -84,3 +84,4 @@ const pageData = await singlefile.extension.getPageData(options);
 
 5. Notes
  * You can copy the `lib` folder, the `extension/index.js` file and the `extension/lib` folder in a sub-directory of your project, e.g. `lib/singlefile/`. In this case, set the option `basePath` to `lib/singlefile/` when calling `singlefile.extension.injectScript`.
+ * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) then you can omit the `extension/lib/browser-polyfill/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
