@@ -69,7 +69,7 @@ await singlefile.extension.injectScript(tabId, options);
 const pageData = await singlefile.extension.getPageData(options);
 ```
  * arguments
-    - `tabId` is a Tab id 
+    - `tabId` is a the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
     - `options` is an object containing the options to pass to SingleFile.
  * return
     - A promise which is resolved to an object containing the following properties: 
