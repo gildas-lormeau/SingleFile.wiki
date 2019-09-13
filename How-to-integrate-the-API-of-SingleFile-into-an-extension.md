@@ -50,8 +50,7 @@
   "permissions": [
     "activeTab",
     "<all_urls>"
-  ],
-  ...
+  ]
 }
 ```
 
