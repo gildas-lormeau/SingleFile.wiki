@@ -54,7 +54,7 @@
 }
 ```
 
-3. Inject SingleFile in the tab to save by executing the code below in the background script.
+3. Inject SingleFile in the tab to save by executing the code below in a background script.
 ```
 await singlefile.extension.injectScript(tabId, options);
 ```
