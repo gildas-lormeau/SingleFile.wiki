@@ -2,10 +2,7 @@
 2. Create a `manifest.json` file containing the content below.
 ```
 {
-  "name": "<Extension name>",
-  "author": "<Author>",
-  "version": "0.0.1",
-  "description": "<Description>",
+  ...
   "content_scripts": [
     {
       "matches": [
@@ -54,8 +51,7 @@
     "activeTab",
     "<all_urls>"
   ],
-  "incognito": "spanning",
-  "manifest_version": 2
+  ...
 }
 ```
 
