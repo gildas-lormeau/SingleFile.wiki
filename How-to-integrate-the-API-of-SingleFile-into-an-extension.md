@@ -1,5 +1,5 @@
-1. Copy from SingleFile the `lib` folder, the `extension/index.js` file and the `extension/lib` folder.
-2. Create a `manifest.json` file containing the content below.
+1. Copy from SingleFile the [`lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib) folder, the [`extension/index.js`](https://github.com/gildas-lormeau/SingleFile/blob/master/extension/index.js) file and the [`extension/lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib) folder.
+2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
 ```
 {
   ...
@@ -54,17 +54,17 @@
 }
 ```
 
-3. Inject SingleFile in the tab to save by executing the code below in a background script.
+3. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
 ```
 await singlefile.extension.injectScript(tabId, options);
 ```
  * arguments
     - `tabId` is the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
-    - `options` is an object containing the options to pass to SingleFile. The default values can be found in the `extension/core/bg/config.js` file.
+    - `options` is an object containing the options to pass to SingleFile. The default values can be found in the [`extension/core/bg/config.js`](https://github.com/gildas-lormeau/SingleFile/blob/master/extension/core/bg/config.js) file.
  * return
     - A promise which is resolved once SingleFile is injected
 
-4. Capture the page by executing the code below in the content script of the tab where Singlefile has been injected.
+4. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
 ```
 const { content, title, filename } = await singlefile.extension.getPageData(options);
 ```
