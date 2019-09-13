@@ -66,7 +66,7 @@ await singlefile.extension.injectScript(tabId, options);
 
 4. Capture the page by executing the code below in the content script of the tab where Singlefile has been injected.
 ```
-const pageData = await singlefile.extension.getPageData(options);
+const { content, title, filename } = await singlefile.extension.getPageData(options);
 ```
  * arguments
     - `options` is an object containing the options to pass to SingleFile.
