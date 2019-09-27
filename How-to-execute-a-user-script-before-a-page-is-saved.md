@@ -30,7 +30,7 @@ addEventListener("single-file-on-capture-request", async event => {
 // @name         Remove images
 // @namespace    http://tampermonkey.net/
 // @version      0.1
-// @description  Remove all the images
+// @description  [SingleFile] Remove all the images
 // @author       Gildas Lormeau
 // @match        *://*/*
 // @grant        none
