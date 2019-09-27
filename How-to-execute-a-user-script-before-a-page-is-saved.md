@@ -5,26 +5,33 @@
 dispatchEvent(new CustomEvent("single-file-user-script-init"));
 ```
 
-3. Listen to the custom event `single-file-on-capture-request` in the user script. The listener function is called just before the page is saved.
+3. Listen to the custom event `single-file-on-before-capture-request` in the user script. The listener function is called just before the page is saved.
 ```
-addEventListener("single-file-on-capture-request", () => {
+addEventListener("single-file-on-before-capture-request", () => {
   console.log("The page will be saved by SingleFile");
 });
 ```
 
 If the listener function has to be `async`, call `event.preventDefault()` and dispatch the custom event `single-file-on-capture-response` once the asynchronous tasks are terminated.
 ```
-addEventListener("single-file-on-capture-request", async event => {
+addEventListener("single-file-on-before-capture-request", async event => {
   event.preventDefault();
   try {
     await ...
   } finally {
-    dispatchEvent(new CustomEvent("single-file-on-capture-response"));
+    dispatchEvent(new CustomEvent("single-file-on-before-capture-response"));
   }
 });
 ```
 
-4. The complete example below shows how to remove images from the page just before saving it.
+4. Listen to the custom event `single-file-on-after-capture-request` in the user script to execute after the page is processed by SingleFile. Like `single-file-on-before-capture-request`, you can call `event.preventDefault()` and dispatch the custom event `single-file-on-after-capture-response` if the listener is an `async` function.
+```
+addEventListener("single-file-on-after-capture-request", () => {
+  console.log("The page has been processed by SingleFile");
+});
+```
+
+5. The complete example below shows how to remove images from the page just before saving it.
 ```
 // ==UserScript==
 // @name         Remove images
