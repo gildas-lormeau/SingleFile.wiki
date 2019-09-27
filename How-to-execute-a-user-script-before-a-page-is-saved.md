@@ -46,7 +46,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 (() => {  
   dispatchEvent(new CustomEvent("single-file-user-script-init"));
-  addEventListener("single-file-on-capture-request", () => {
+  addEventListener("single-file-on-before-capture-request", () => {
     Array.from(document.images).forEach(image => image.remove());
   });
 })();
