@@ -37,15 +37,16 @@ addEventListener("single-file-on-capture-request", async event => {
 // ==/UserScript==
 
 (() => {
-    dispatchEvent(new CustomEvent("single-file-user-script-init"));
-    addEventListener("single-file-on-capture-request", event => {
-        Array.from(document.images).forEach(image => {
-            image.setAttribute("src", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==")
-            image.removeAttribute("data-src");
-            image.removeAttribute("data-srcset");
-            image.removeAttribute("srcset");
-            image.removeAttribute("data-single-file-lazy-loaded-src");
-        });
+  const EMPTY_IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==";
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+  addEventListener("single-file-on-capture-request", event => {
+    Array.from(document.images).forEach(image => {
+      image.setAttribute("src", EMPTY_IMAGE);
+      image.removeAttribute("data-src");
+      image.removeAttribute("data-srcset");
+      image.removeAttribute("srcset");
+      image.removeAttribute("data-single-file-lazy-loaded-src");
     });
+  });
 })();
 ```
