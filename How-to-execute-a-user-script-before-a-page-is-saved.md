@@ -7,7 +7,7 @@ dispatchEvent(new CustomEvent("single-file-user-script-init"));
 
 3. Listen to the custom event `single-file-on-capture-request` in the user script. The listener function is called just before the page is saved.
 ```
-addEventListener("single-file-on-capture-request", event => {
+addEventListener("single-file-on-capture-request", () => {
   console.log("The page will be saved by SingleFile");
 });
 ```
