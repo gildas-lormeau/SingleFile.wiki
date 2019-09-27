@@ -53,7 +53,6 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
       image.removeAttribute("data-src");
       image.removeAttribute("data-srcset");
       image.removeAttribute("srcset");
-      image.removeAttribute("data-single-file-lazy-loaded-src");
     });
   });
 })();
