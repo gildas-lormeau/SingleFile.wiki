@@ -44,16 +44,10 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 // @grant        none
 // ==/UserScript==
 
-(() => {
-  const EMPTY_IMAGE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==";
+(() => {  
   dispatchEvent(new CustomEvent("single-file-user-script-init"));
   addEventListener("single-file-on-capture-request", event => {
-    Array.from(document.images).forEach(image => {
-      image.setAttribute("src", EMPTY_IMAGE);
-      image.removeAttribute("data-src");
-      image.removeAttribute("data-srcset");
-      image.removeAttribute("srcset");
-    });
+    Array.from(document.images).forEach(image => image.remove());
   });
 })();
 ```
