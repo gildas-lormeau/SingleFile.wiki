@@ -57,3 +57,5 @@ addEventListener("single-file-on-after-capture-request", () => {
   });
 })();
 ```
+
+Note: To use this feature with SingleFileZ, use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`).
