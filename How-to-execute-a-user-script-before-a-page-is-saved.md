@@ -12,7 +12,7 @@ addEventListener("single-file-on-before-capture-request", () => {
 });
 ```
 
-If the listener function has to be `async`, call `event.preventDefault()` and dispatch the custom event `single-file-on-capture-response` once the asynchronous tasks are terminated.
+If the listener function has to be `async`, call `event.preventDefault()` and dispatch the custom event `single-file-on-before-capture-response` once the asynchronous tasks are terminated.
 ```
 addEventListener("single-file-on-before-capture-request", async event => {
   event.preventDefault();
