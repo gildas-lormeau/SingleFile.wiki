@@ -36,11 +36,12 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 ```
 // ==UserScript==
 // @name         Remove images
-// @namespace    http://tampermonkey.net/
-// @version      0.1
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
 // @description  [SingleFile] Remove all the images
 // @author       Gildas Lormeau
 // @match        *://*/*
+// @noframes
 // @grant        none
 // ==/UserScript==
 
