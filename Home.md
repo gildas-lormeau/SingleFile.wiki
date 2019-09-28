@@ -1,1 +1,4 @@
-Welcome to the SingleFile wiki!
+You will find here some documentation about advanced features in SingleFile.
+
+- [How to execute a user script before a page is saved](https://github.com/gildas-lormeau/SingleFile/wiki/How-to-execute-a-user-script-before-a-page-is-saved)
+- [How to integrate the API of SingleFile into an extension](https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension)
