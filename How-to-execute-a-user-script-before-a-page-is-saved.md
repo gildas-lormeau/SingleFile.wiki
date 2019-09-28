@@ -44,11 +44,22 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 // @grant        none
 // ==/UserScript==
 
-(() => {  
-  dispatchEvent(new CustomEvent("single-file-user-script-init"));
-  addEventListener("single-file-on-before-capture-request", () => {
-    Array.from(document.images).forEach(image => image.remove());
-  });
+
+(() => {
+    dispatchEvent(new CustomEvent("single-file-user-script-init"));
+    const images = new WeakMap();
+    addEventListener("single-file-on-before-capture-request", () => {
+        document.querySelectorAll("img").forEach(imageElement => {
+            const placeHolderElement = document.createElement("img");
+            images.set(placeHolderElement, imageElement);
+            imageElement.parentElement.replaceChild(placeHolderElement, imageElement);
+        });
+    });
+    addEventListener("single-file-on-after-capture-request", () => {
+        document.querySelectorAll("img").forEach(imageElement => {
+            imageElement.parentElement.replaceChild(images.get(imageElement), imageElement);
+        });
+    });
 })();
 ```
 
