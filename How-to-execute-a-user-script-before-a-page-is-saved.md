@@ -48,23 +48,24 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 (() => {
 
-    const images = new WeakMap();
-    dispatchEvent(new CustomEvent("single-file-user-script-init"));
+  const elements = new WeakMap();
+  const removedElementsSelector = "img";
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
 
-    addEventListener("single-file-on-before-capture-request", () => {
-        document.querySelectorAll("img").forEach(imageElement => {
-            const placeHolderElement = document.createElement("img");
-            images.set(placeHolderElement, imageElement);
-            imageElement.parentElement.replaceChild(placeHolderElement, imageElement);
-        });
+  addEventListener("single-file-on-before-capture-request", () => {
+    document.querySelectorAll(removedElementsSelector).forEach(element => {
+      const placeHolderElement = document.createElement(element.tagName);
+      elements.set(placeHolderElement, element);
+      element.parentElement.replaceChild(placeHolderElement, element);
     });
+  });
 
-    addEventListener("single-file-on-after-capture-request", () => {
-        document.querySelectorAll("img").forEach(placeHolderElement => {
-            const imageElement = images.get(placeHolderElement);
-            placeHolderElement.parentElement.replaceChild(imageElement, placeHolderElement);
-        });
+  addEventListener("single-file-on-after-capture-request", () => {
+    document.querySelectorAll(removedElementsSelector).forEach(placeHolderElement => {
+      const element = elements.get(placeHolderElement);
+      placeHolderElement.parentElement.replaceChild(element, placeHolderElement);
     });
+  });
 
 })();
 ```
