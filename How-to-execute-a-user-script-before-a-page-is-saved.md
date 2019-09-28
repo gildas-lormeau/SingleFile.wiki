@@ -32,7 +32,7 @@ addEventListener("single-file-on-after-capture-request", () => {
 ```
 Like `single-file-on-before-capture-request`, you can call `event.preventDefault()` and dispatch the custom event `single-file-on-after-capture-response` if the listener is an `async` function.
 
-5. The complete example below shows how to remove images from the page just before saving it.
+5. The complete example below shows how to remove images from the page just before saving it and restoring them after the page is processed.
 ```
 // ==UserScript==
 // @name         Remove images
