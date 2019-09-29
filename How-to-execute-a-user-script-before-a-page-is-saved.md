@@ -48,7 +48,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 (() => {
 
-  const elements = new WeakMap();
+  const elements = new Map();
   const removedElementsSelector = "img";
   dispatchEvent(new CustomEvent("single-file-user-script-init"));
 
@@ -61,10 +61,11 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
   });
 
   addEventListener("single-file-on-after-capture-request", () => {
-    document.querySelectorAll(removedElementsSelector).forEach(placeHolderElement => {
+    Array.from(elements.keys()).forEach(placeHolderElement => {
       const element = elements.get(placeHolderElement);
       placeHolderElement.parentElement.replaceChild(element, placeHolderElement);
     });
+    elements.clear();
   });
 
 })();
