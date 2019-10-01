@@ -61,8 +61,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
   });
 
   addEventListener("single-file-on-after-capture-request", () => {
-    Array.from(elements.keys()).forEach(placeHolderElement => {
-      const element = elements.get(placeHolderElement);
+    Array.from(elements).forEach(([placeHolderElement, element]) => {
       placeHolderElement.parentElement.replaceChild(element, placeHolderElement);
     });
     elements.clear();
