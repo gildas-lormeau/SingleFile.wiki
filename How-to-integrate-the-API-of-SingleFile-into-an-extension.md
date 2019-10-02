@@ -10,12 +10,12 @@
       ],
       "run_at": "document_start",
       "js": [
-        "lib/index.js",
+        "lib/single-file/index.js",
         "extension/index.js",
         "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
         "lib/single-file/single-file-helper.js",
-        "lib/hooks/content/content-hooks-frames.js",
-        "lib/frame-tree/content/content-frame-tree.js"
+        "lib/single-file/processors/hooks/content/content-hooks-frames.js",
+        "lib/single-file/processors/frame-tree/content/content-frame-tree.js"
       ],
       "all_frames": true,
       "match_about_blank": true
@@ -26,14 +26,14 @@
       ],
       "run_at": "document_start",
       "js": [
-        "lib/index.js",
-        "lib/hooks/content/content-hooks.js"
+        "lib/single-file/index.js",
+        "lib/single-file/processors/hooks/content/content-hooks.js"
       ]
     }
   ],
   "background": {
     "scripts": [
-      "lib/index.js",
+      "lib/single-file/index.js",
       "extension/index.js",
       "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
       "extension/lib/core/bg/scripts.js",
@@ -44,8 +44,8 @@
     "persistent": false
   },
   "web_accessible_resources": [
-    "lib/hooks/content/content-hooks-web.js",
-    "lib/hooks/content/content-hooks-frames-web.js"
+    "lib/single-file/processors/hooks/content/content-hooks-web.js",
+    "lib/single-file/processors/hooks/content/content-hooks-frames-web.js"
   ],
   "permissions": [
     "activeTab",
