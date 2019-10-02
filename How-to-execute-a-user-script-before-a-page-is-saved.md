@@ -41,7 +41,6 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 // @description  [SingleFile] Remove all the images
 // @author       Gildas Lormeau
 // @match        *://*/*
-// @noframes
 // @grant        none
 // ==/UserScript==
 
