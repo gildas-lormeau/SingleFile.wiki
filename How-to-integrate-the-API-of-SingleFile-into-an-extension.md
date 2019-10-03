@@ -12,6 +12,7 @@
       "js": [
         "lib/single-file/index.js",
         "extension/index.js",
+        "extension/lib/single-file/index.js",
         "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
         "lib/single-file/single-file-helper.js",
         "lib/single-file/processors/hooks/content/content-hooks-frames.js",
@@ -35,6 +36,7 @@
     "scripts": [
       "lib/single-file/index.js",
       "extension/index.js",
+      "extension/lib/single-file/index.js",
       "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
       "extension/lib/single-file/core/bg/scripts.js",
       "extension/lib/single-file/fetch/bg/fetch.js",
@@ -56,7 +58,7 @@
 
 3. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
 ```
-await singlefile.extension.injectScript(tabId, options);
+await singlefile.extension.lib.injectScript(tabId, options);
 ```
  * arguments
     - `tabId` is the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
@@ -66,7 +68,7 @@ await singlefile.extension.injectScript(tabId, options);
 
 4. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
 ```
-const { content, title, filename } = await singlefile.extension.getPageData(options);
+const { content, title, filename } = await singlefile.extension.lib.getPageData(options);
 ```
  * arguments
     - `options` is an object containing the options to pass to SingleFile.
