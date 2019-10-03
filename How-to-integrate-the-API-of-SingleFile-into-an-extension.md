@@ -1,4 +1,4 @@
-1. Copy from SingleFile the [`lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib) folder, the [`extension/index.js`](https://github.com/gildas-lormeau/SingleFile/blob/master/extension/index.js) file and the [`extension/lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib) folder.
+1. Copy from SingleFile the [`lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib) folder and the [`extension/lib`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib) folder.
 2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
 ```
 {
@@ -11,7 +11,6 @@
       "run_at": "document_start",
       "js": [
         "lib/single-file/index.js",
-        "extension/index.js",
         "extension/lib/single-file/index.js",
         "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
         "lib/single-file/single-file-helper.js",
@@ -35,7 +34,6 @@
   "background": {
     "scripts": [
       "lib/single-file/index.js",
-      "extension/index.js",
       "extension/lib/single-file/index.js",
       "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
       "extension/lib/single-file/core/bg/scripts.js",
@@ -58,7 +56,7 @@
 
 3. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
 ```
-await singlefile.extension.lib.injectScript(tabId, options);
+await singlefile.extension.injectScript(tabId, options);
 ```
  * arguments
     - `tabId` is the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
@@ -68,7 +66,7 @@ await singlefile.extension.lib.injectScript(tabId, options);
 
 4. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
 ```
-const { content, title, filename } = await singlefile.extension.lib.getPageData(options);
+const { content, title, filename } = await singlefile.extension.getPageData(options);
 ```
  * arguments
     - `options` is an object containing the options to pass to SingleFile.
