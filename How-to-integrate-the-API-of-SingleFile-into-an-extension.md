@@ -79,4 +79,4 @@ const { content, title, filename } = await singlefile.extension.lib.getPageData(
       * `filename`: filename (if the option `filenameTemplate` is defined)
 
 5. Notes
- * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) for Chromium-based browsers then you can omit the `extension/lib/browser-polyfill/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
+ * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) for Chromium-based browsers then you can omit the `extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
