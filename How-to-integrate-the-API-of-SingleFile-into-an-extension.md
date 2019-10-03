@@ -12,7 +12,7 @@
       "js": [
         "lib/single-file/index.js",
         "extension/index.js",
-        "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
+        "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
         "lib/single-file/single-file-helper.js",
         "lib/single-file/processors/hooks/content/content-hooks-frames.js",
         "lib/single-file/processors/frame-tree/content/content-frame-tree.js"
@@ -35,11 +35,11 @@
     "scripts": [
       "lib/single-file/index.js",
       "extension/index.js",
-      "extension/lib/browser-polyfill/chrome-browser-polyfill.js",
-      "extension/lib/core/bg/scripts.js",
-      "extension/lib/fetch/bg/fetch.js",
-      "extension/lib/frame-tree/bg/frame-tree.js",
-      "extension/lib/lazy/bg/lazy-timeout.js"
+      "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
+      "extension/lib/single-file/core/bg/scripts.js",
+      "extension/lib/single-file/fetch/bg/fetch.js",
+      "extension/lib/single-file/frame-tree/bg/frame-tree.js",
+      "extension/lib/single-file/lazy/bg/lazy-timeout.js"
     ],
     "persistent": false
   },
