@@ -1,4 +1,4 @@
-1. Copy from SingleFile the [`lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib/single-file) folder and the [`extension/lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib/single-file) folder.
+1. Copy from SingleFile the folders [`lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib/single-file) and [`extension/lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib/single-file).
 2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
 ```
 {
