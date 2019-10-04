@@ -10,4 +10,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `progressBarEnabled`: display the progress bar at the top when processing a page (boolean)
 - `resolveFragmentIdentifierURLs`: resolve URLs of inner links having fragment identifiers (boolean)
 - `userScriptEnabled`: enable the API used in user scripts (boolean)
-- `maxParallelWorkers`: maximum number of tabs active when saving multiple tabs simultaneously (number)
+- `maxParallelWorkers`: maximum number of tabs being processed by SingleFile when saving multiple tabs simultaneously (number)
