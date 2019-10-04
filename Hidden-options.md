@@ -2,6 +2,7 @@ Some options can be changed only by exporting the settings and editing the JSON 
 
 - `loadDeferredImagesBlockCookies`: block access to `document.cookie` when loading deferred images (boolean)
 - `loadDeferredImagesBlockStorage`: block access to `localStorage` when loading deferred images (boolean)
+- `filenameMaxLength`: maximum length in bytes of the filename (number)
 - `filenameReplacedCharacters`: array of invalid characters to replace in the filename (array of string)
 - `filenameReplacementCharacter`: replacement character in the filename (string)
 - `tabMenuEnabled`: display an entry for SingleFile in the context menu of tabs (boolean)
