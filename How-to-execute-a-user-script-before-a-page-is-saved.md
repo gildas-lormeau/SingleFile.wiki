@@ -32,7 +32,9 @@ addEventListener("single-file-on-after-capture-request", () => {
 ```
 Like `single-file-on-before-capture-request`, you can call `event.preventDefault()` and dispatch the custom event `single-file-on-after-capture-response` if the listener is an `async` function.
 
-5. The complete example below shows how to remove images from the page just before saving it and restoring them after the page is processed.
+5. Examples
+
+* This script removes images from the page just before saving it and restoring them after the page is processed.
 ```
 // ==UserScript==
 // @name         Remove images
@@ -69,6 +71,40 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 })();
 ```
 
-5. Notes
+* This script converts the title to kebab-case and restore it after the page is processed.
+```
+// ==UserScript==
+// @name         Convert title to kebab-case
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
+// @description  [SingleFile] Convert title to kebab-case
+// @author       Gildas Lormeau
+// @match        *://*/*
+// @noframes
+// @grant        none
+// ==/UserScript==
+
+
+(() => {
+
+  let title;
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+
+  addEventListener("single-file-on-before-capture-request", () => {
+    title = document.title;
+    document.title = document.title
+      .replace(/[^a-z0-9-\s]/gi, "")
+      .replace(/[-\s]+/g, "-")
+      .toLowerCase();
+  });
+
+  addEventListener("single-file-on-after-capture-request", () => {
+    document.title = title;
+  });
+
+})();
+```
+
+6. Notes
 - Use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`) to use this feature with SingleFileZ, .
 - You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-scripts`
