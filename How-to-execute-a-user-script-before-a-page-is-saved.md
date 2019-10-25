@@ -34,7 +34,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 5. Examples
 
-* This script removes images from the page just before saving it and restoring them after the page is processed.
+* This script removes images from the page just before saving it and restores them after the page is processed.
 ```
 // ==UserScript==
 // @name         Remove images
@@ -71,7 +71,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 })();
 ```
 
-* This script converts the title to kebab-case and restore it after the page is processed.
+* This script converts the title to kebab-case and restores it after the page is processed.
 ```
 // ==UserScript==
 // @name         Convert title to kebab-case
@@ -106,5 +106,5 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 ```
 
 6. Notes
-- Use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`) to use this feature with SingleFileZ, .
-- You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-scripts`
+- Use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`) to use this feature with SingleFileZ.
+- You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-scripts` to inject the script.
