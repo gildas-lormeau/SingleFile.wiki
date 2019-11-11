@@ -11,3 +11,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `resolveFragmentIdentifierURLs`: resolve URLs of inner links having fragment identifiers (boolean)
 - `userScriptEnabled`: enable the API used in user scripts (boolean)
 - `maxParallelWorkers`: maximum number of tabs being processed by SingleFile when saving multiple tabs simultaneously (number)
+- `forceWebAuthFlow`: use the web authentication instead of the authentication integrated into the browser to connect to Google Drive (boolean)
