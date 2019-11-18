@@ -105,6 +105,8 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 })();
 ```
 
+* This script displays the page in reader mode (with [readability.js](https://github.com/mozilla/readability)) just before saving it: https://gist.github.com/gildas-lormeau/963f363bce2a7bdb53b46ec74e11bf5c
+
 6. Notes
 - Use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`) to use this feature with SingleFileZ.
 - You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-scripts` to inject the script.
