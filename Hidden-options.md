@@ -14,3 +14,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `forceWebAuthFlow`: use the web authentication instead of the authentication integrated into the browser to connect to Google Drive (boolean)
 - `extractAuthCode`: extract automatically the authorization code for authentication on Google Drive (boolean)
 - `saveFavicon`: save the favicon of the page (boolean)
+- `ignoredBookmarkFolders`: array of bookmark folder names to ignore when `saveCreatedBookmarks` and `replaceBookmarkURL` are true (array of string)
