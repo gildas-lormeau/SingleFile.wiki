@@ -15,3 +15,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `extractAuthCode`: extract automatically the authorization code for authentication on Google Drive (boolean)
 - `saveFavicon`: save the favicon of the page (boolean)
 - `ignoredBookmarkFolders`: bookmark folder names to ignore when `saveCreatedBookmarks` and `replaceBookmarkURL` are true (array of string)
+- `includeBOM`: include the BOM (boolean)
