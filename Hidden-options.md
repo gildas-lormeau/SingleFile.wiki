@@ -16,3 +16,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `saveFavicon`: save the favicon of the page (boolean)
 - `ignoredBookmarkFolders`: bookmark folder names to ignore when `saveCreatedBookmarks` and `replaceBookmarkURL` are true (array of string)
 - `includeBOM`: include the BOM into the HTML page (boolean)
+- `useLegacyCommentHeader`: use the legacy header "Archive processed by SingleFile" in the comment of saved pages
