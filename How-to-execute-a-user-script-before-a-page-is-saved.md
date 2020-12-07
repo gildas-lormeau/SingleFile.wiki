@@ -109,4 +109,4 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 6. Notes
 - Use `single-filez-` instead of `single-file-` as a prefix for event names (e.g. `single-filez-user-script-init`) to use this feature with SingleFileZ.
-- You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-scripts` to inject the script.
+- You can also use this API when running SingleFile from the [command line interface](https://github.com/gildas-lormeau/SingleFile/tree/master/cli) and using the option `--browser-script` to inject the script.
