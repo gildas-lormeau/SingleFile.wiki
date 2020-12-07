@@ -1,19 +1,19 @@
 1. Enable the hidden option `userScriptEnabled` by exporting the settings from the options page, editing the JSON file, replacing `userScriptEnabled: false` with `userScriptEnabled: true`, and importing the modified file in SingleFile.
 
 2. Dispatch the custom event `single-file-user-script-init` in the user script.
-```
+```js
 dispatchEvent(new CustomEvent("single-file-user-script-init"));
 ```
 
 3. Listen to the custom event `single-file-on-before-capture-request` in the user script. The listener function is called just before the page is saved.
-```
+```js
 addEventListener("single-file-on-before-capture-request", () => {
   console.log("The page will be saved by SingleFile");
 });
 ```
 
 If the listener function has to be `async`, call `event.preventDefault()` and dispatch the custom event `single-file-on-before-capture-response` once the asynchronous tasks are terminated.
-```
+```js
 addEventListener("single-file-on-before-capture-request", async event => {
   event.preventDefault();
   try {
@@ -25,7 +25,7 @@ addEventListener("single-file-on-before-capture-request", async event => {
 ```
 
 4. Listen to the custom event `single-file-on-after-capture-request` in the user script to execute a script after the page is processed by SingleFile.
-```
+```js
 addEventListener("single-file-on-after-capture-request", () => {
   console.log("The page has been processed by SingleFile");
 });
@@ -35,7 +35,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 5. Examples
 
 * This script removes images from the page just before saving it and restores them after the page is processed.
-```
+```js
 // ==UserScript==
 // @name         Remove images
 // @namespace    https://github.com/gildas-lormeau/SingleFile
@@ -72,7 +72,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 ```
 
 * This script converts the title to kebab-case and restores it after the page is processed.
-```
+```js
 // ==UserScript==
 // @name         Convert title to kebab-case
 // @namespace    https://github.com/gildas-lormeau/SingleFile
