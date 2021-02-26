@@ -15,15 +15,6 @@
       ],
       "all_frames": true,
       "match_about_blank": true
-    },
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "run_at": "document_start",
-      "js": [
-        "lib/single-file/dist/single-file-bootstrap.js"
-      ]
     }
   ],
   "background": {
