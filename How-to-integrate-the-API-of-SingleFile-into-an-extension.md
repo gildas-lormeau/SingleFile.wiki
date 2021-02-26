@@ -1,5 +1,4 @@
-1. Copy the files present in the `manifest.json` file below.
-2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
+1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below and the files present file.
 ```
 {
   ...
@@ -40,7 +39,7 @@
 }
 ```
 
-3. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
+2. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
 ```
 await extension.injectScript(tabId, options);
 ```
@@ -50,7 +49,7 @@ await extension.injectScript(tabId, options);
  * return
     - A promise which is resolved once SingleFile is injected
 
-4. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
+3. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
 ```
 const { content, title, filename } = await extension.getPageData(options);
 ```
@@ -62,5 +61,5 @@ const { content, title, filename } = await extension.getPageData(options);
       * `title`: tile of the page
       * `filename`: filename (if the option `filenameTemplate` is defined)
 
-5. Notes
+4. Notes
  * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) for Chromium-based browsers then you can omit the `extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
