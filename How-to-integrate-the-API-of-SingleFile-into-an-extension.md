@@ -1,4 +1,4 @@
-1. Copy from SingleFile the folders [`lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib/single-file) and [`extension/lib/single-file/`](https://github.com/gildas-lormeau/SingleFile/tree/master/extension/lib/single-file).
+1. Copy the folders [`lib/single-file/dist/`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib/single-file/dist) and the files in the `background.scripts` entry of the `manifest.json` file below.
 2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
 ```
 {
@@ -10,12 +10,8 @@
       ],
       "run_at": "document_start",
       "js": [
-        "lib/single-file/index.js",
-        "extension/lib/single-file/index.js",
         "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
-        "lib/single-file/single-file-helper.js",
-        "lib/single-file/processors/hooks/content/content-hooks-frames.js",
-        "lib/single-file/processors/frame-tree/content/content-frame-tree.js"
+        "lib/single-file/dist/single-file-frames.js"
       ],
       "all_frames": true,
       "match_about_blank": true
@@ -26,16 +22,15 @@
       ],
       "run_at": "document_start",
       "js": [
-        "lib/single-file/index.js",
-        "lib/single-file/processors/hooks/content/content-hooks.js"
+        "lib/single-file/dist/single-file-bootstrap.js"
       ]
     }
   ],
   "background": {
     "scripts": [
-      "lib/single-file/index.js",
-      "extension/lib/single-file/index.js",
       "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
+      "extension/index.js",
+      "extension/lib/single-file/index.js",
       "extension/lib/single-file/core/bg/scripts.js",
       "extension/lib/single-file/fetch/bg/fetch.js",
       "extension/lib/single-file/frame-tree/bg/frame-tree.js",
@@ -56,7 +51,7 @@
 
 3. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
 ```
-await singlefile.extension.injectScript(tabId, options);
+await extension.injectScript(tabId, options);
 ```
  * arguments
     - `tabId` is the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
@@ -66,7 +61,7 @@ await singlefile.extension.injectScript(tabId, options);
 
 4. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
 ```
-const { content, title, filename } = await singlefile.extension.getPageData(options);
+const { content, title, filename } = await extension.getPageData(options);
 ```
  * arguments
     - `options` is an object containing the options to pass to SingleFile.
