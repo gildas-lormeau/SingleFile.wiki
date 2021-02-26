@@ -1,4 +1,4 @@
-1. Copy the folders [`lib/single-file/dist/`](https://github.com/gildas-lormeau/SingleFile/tree/master/lib/single-file/dist) and the files in the `background.scripts` entry of the `manifest.json` file below.
+1. Copy the files present in the `manifest.json` file below.
 2. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below.
 ```
 {
