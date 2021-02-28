@@ -27,7 +27,7 @@
   },
   "web_accessible_resources": [
     "dist/web/hooks/hooks-web.js",
-    "lib/web/hooks/hooks-frames-web.js"
+    "dist/web/hooks/hooks-frames-web.js"
   ],
   "permissions": [
     "activeTab",
