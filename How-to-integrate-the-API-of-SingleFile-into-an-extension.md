@@ -9,8 +9,8 @@
       ],
       "run_at": "document_start",
       "js": [
-        "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
-        "lib/single-file/dist/single-file-frames.js"
+        "dist/chrome-browser-polyfill.js",
+        "dist/single-file-frames.js"
       ],
       "all_frames": true,
       "match_about_blank": true
@@ -18,9 +18,6 @@
   ],
   "background": {
     "scripts": [
-      "extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js",
-      "extension/index.js",
-      "extension/lib/single-file/index.js",
       "extension/lib/single-file/core/bg/scripts.js",
       "extension/lib/single-file/fetch/bg/fetch.js",
       "extension/lib/single-file/frame-tree/bg/frame-tree.js",
@@ -29,8 +26,8 @@
     "persistent": false
   },
   "web_accessible_resources": [
-    "lib/single-file/processors/hooks/content/content-hooks-web.js",
-    "lib/single-file/processors/hooks/content/content-hooks-frames-web.js"
+    "dist/web/hooks/hooks-web.js",
+    "lib/web/hooks/hooks-frames-web.js"
   ],
   "permissions": [
     "activeTab",
@@ -62,4 +59,4 @@ const { content, title, filename } = await extension.getPageData(options);
       * `filename`: filename (if the option `filenameTemplate` is defined)
 
 4. Notes
- * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) for Chromium-based browsers then you can omit the `extension/lib/single-file/browser-polyfill/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
+ * If your project already includes a polyfill of the [API for WebExtensions](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API) for Chromium-based browsers then you can omit the `dist/chrome-browser-polyfill.js` scripts in the `manifest.json` file.
