@@ -1,4 +1,4 @@
-1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files present in the manifest and `lib/single-file/dist/single-file.js`.
+1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files present in the manifest and `dist/single-file.js`.
 ```
 {
   ...
