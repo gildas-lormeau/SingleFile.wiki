@@ -1,4 +1,4 @@
-1. Enable the hidden option `userScriptEnabled` by exporting the settings from the options page, editing the JSON file, replacing `userScriptEnabled: false` with `userScriptEnabled: true`, and importing the modified file in SingleFile.
+1. When using SingleFile as an extension, enable the hidden option `userScriptEnabled` by exporting the settings from the options page, editing the JSON file, replacing `userScriptEnabled: false` with `userScriptEnabled: true`, and importing the modified file in SingleFile.
 
 2. Dispatch the custom event `single-file-user-script-init` in the user script.
 ```js
