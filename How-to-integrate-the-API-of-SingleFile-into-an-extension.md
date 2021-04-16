@@ -1,4 +1,4 @@
-1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files present in the manifest and `dist/single-file.js`.
+1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files from the `dist` folder present in the manifest.
 ```
 {
   ...
@@ -10,19 +10,27 @@
       "run_at": "document_start",
       "js": [
         "dist/chrome-browser-polyfill.js",
-        "dist/single-file-frames.js"
+        "dist/single-file-frames.js",
+        "dist/extension-frames.js"
       ],
       "all_frames": true,
       "match_about_blank": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "dist/chrome-browser-polyfill.js",
+        "dist/single-file-bootstrap.js",
+        "dist/extension-core.js"
+      ],
+      "all_frames": false
     }
   ],
   "background": {
-    "scripts": [
-      "extension/lib/single-file/core/bg/scripts.js",
-      "extension/lib/single-file/fetch/bg/fetch.js",
-      "extension/lib/single-file/frame-tree/bg/frame-tree.js",
-      "extension/lib/single-file/lazy/bg/lazy-timeout.js"
-    ],
+    "page": "background.html",
     "persistent": false
   },
   "web_accessible_resources": [
@@ -36,19 +44,29 @@
 }
 ```
 
-2. Inject SingleFile in the tab to save by executing the code below in a [background script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#Background_scripts).
+2. Create a `background.html` file or insert in your background page the scripts below.
 ```
-await extension.injectScript(tabId, options);
+<script src="/dist/chrome-browser-polyfill.js"></script>
+<script type="module" src="/extension/lib/single-file/fetch/bg/fetch.js"></script>
+<script type="module" src="/extension/lib/single-file/frame-tree/bg/frame-tree.js"></script>
 ```
- * arguments
-    - `tabId` is the id of the [Tab](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/tabs/Tab) where to inject SingleFile
-    - `options` is an object containing the options to pass to SingleFile. The default values can be found in the [`extension/core/bg/config.js`](https://github.com/gildas-lormeau/SingleFile/blob/master/extension/core/bg/config.js) file.
- * return
-    - A promise which is resolved once SingleFile is injected
 
-3. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where Singlefile has been injected.
+3. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where SingleFile has been injected.
 ```
-const { content, title, filename } = await extension.getPageData(options);
+const { content, title, filename } = await extension.getPageData({
+  removeHiddenElements: true,
+  removeUnusedStyles: true,
+  removeUnusedFonts: true,
+  removeImports: true,
+  removeScripts: true,
+  compressHTML: true,
+  removeAudioSrc: true,
+  removeVideoSrc: true,
+  removeAlternativeFonts: true,
+  removeAlternativeMedias: true,
+  removeAlternativeImages: true,
+  groupDuplicateImages: true
+});
 ```
  * arguments
     - `options` is an object containing the options to pass to SingleFile.
