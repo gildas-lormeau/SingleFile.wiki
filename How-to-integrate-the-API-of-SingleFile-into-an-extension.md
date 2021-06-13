@@ -50,6 +50,7 @@
 <script src="/dist/chrome-browser-polyfill.js"></script>
 <script type="module" src="/extension/lib/single-file/fetch/bg/fetch.js"></script>
 <script type="module" src="/extension/lib/single-file/frame-tree/bg/frame-tree.js"></script>
+<script type="module" src="/extension/lib/single-file/lazy/bg/lazy-timeout.js"></script>
 ```
 
 3. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where SingleFile has been injected.
