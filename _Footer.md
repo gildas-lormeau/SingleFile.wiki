@@ -1,1 +1,1 @@
-https://github.com/denoland/vscode_deno.git
+https://github.com/gildas-lormeau/SingleFile/wiki/
