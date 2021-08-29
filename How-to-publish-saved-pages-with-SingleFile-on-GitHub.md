@@ -2,3 +2,5 @@
 2. Set the `main` branch as the source of GitHub pages, see https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.
 3. Create a personal access token associated to your account on GitHub, see https://docs.github.com/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token.
 4. Select `Destination > upload to GitHub` in the options page of SingleFile and enter your `access token`, `user name`. You can also set the `repository name` and the `branch name` if your repository is not named `SingleFile-Archives` or if the branch is not named `main` respectively.
+
+Warning: Once a page saved on GitHub, it is complicated to delete it, see https://docs.github.com/github/authenticating-to-github/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository.
