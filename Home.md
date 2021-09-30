@@ -1,6 +1,11 @@
-You will find here some documentation about advanced features in SingleFile.
+## Install
+SingleFile can be installed on:
+ - Firefox: https://addons.mozilla.org/firefox/addon/single-file
+ - Chrome: [https://chrome.google.com/extensions/detail/mpiodijhokgodhhofbcjdecpffjipkle
+](https://linkify.me/KkQpxFW)
+ - Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/efnbkdcfmcmnhlkaijjjmhjjgladedno
 
-- [How to publish saved pages with SingleFile on GitHub](https://github.com/gildas-lormeau/SingleFile/wiki/How-to-publish-saved-pages-with-SingleFile-on-GitHub)
-- [How to execute a user script before (and after) a page is saved](https://github.com/gildas-lormeau/SingleFile/wiki/How-to-execute-a-user-script-before-a-page-is-saved)
-- [How to integrate the API of SingleFile into an extension](https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension)
-- [Hidden options](https://github.com/gildas-lormeau/SingleFile/wiki/Hidden-options)
+You can also download the zip file (https://github.com/gildas-lormeau/SingleFile/archive/master.zip) of the project and install it manually by unzipping it somewhere on your disk and following these instructions:
+ - Firefox: [https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/](https://linkify.me/KkQpxFW)
+ - Chrome: https://developer.chrome.com/extensions/getstarted#manifest (omit the manifest creation)
+ - Microsoft Edge: https://docs.microsoft.com/en-us/microsoft-edge/extensions-chromium/getting-started/part1-simple-extension#run-your-extension-locally-in-your-browser-while-developing-it-side-loading
