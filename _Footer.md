@@ -1,1 +1,0 @@
-https://github.com/gildas-lormeau/SingleFile/wiki/
