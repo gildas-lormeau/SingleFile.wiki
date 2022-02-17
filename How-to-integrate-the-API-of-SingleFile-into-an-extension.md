@@ -1,4 +1,4 @@
-1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files from the `dist` folder present in the manifest.
+1. Create a [`manifest.json`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#manifest.json) file containing the content below. Copy the JavaScript files from the `lib` folder present in the manifest.
 ```json
 {
   ...
@@ -9,9 +9,9 @@
       ],
       "run_at": "document_start",
       "js": [
-        "dist/chrome-browser-polyfill.js",
-        "dist/single-file-frames.js",
-        "dist/extension-frames.js"
+        "lib/chrome-browser-polyfill.js",
+        "lib/single-file-frames.js",
+        "lib/extension-frames.js"
       ],
       "all_frames": true,
       "match_about_blank": true
@@ -22,10 +22,10 @@
       ],
       "run_at": "document_start",
       "js": [
-        "dist/chrome-browser-polyfill.js",
-        "dist/single-file-bootstrap.js",
-        "dist/extension-core.js",
-        "dist/single-file.js"
+        "lib/chrome-browser-polyfill.js",
+        "lib/single-file-bootstrap.js",
+        "lib/extension-core.js",
+        "lib/single-file.js"
       ],
       "all_frames": false
     }
@@ -35,8 +35,8 @@
     "persistent": false
   },
   "web_accessible_resources": [
-    "dist/web/hooks/hooks-web.js",
-    "dist/web/hooks/hooks-frames-web.js"
+    "lib/web/hooks/hooks-web.js",
+    "lib/web/hooks/hooks-frames-web.js"
   ],
   "permissions": [
     "activeTab",
@@ -47,8 +47,8 @@
 
 2. Create a `background.html` file or insert in your background page the scripts below.
 ```html
-<script src="/dist/chrome-browser-polyfill.js"></script>
-<script src="/dist/single-file-background.js"></script>
+<script src="/lib/chrome-browser-polyfill.js"></script>
+<script src="/lib/single-file-background.js"></script>
 ```
 
 3. Capture the page by executing the code below in the [content script](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) of the tab where SingleFile has been injected.
