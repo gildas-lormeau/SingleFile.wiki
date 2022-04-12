@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 ## Install
 SingleFile can be installed on:
  - Firefox: https://addons.mozilla.org/firefox/addon/single-file
