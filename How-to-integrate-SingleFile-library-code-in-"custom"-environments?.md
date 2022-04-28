@@ -12,7 +12,7 @@
 
    - `lib/single-file.js`
 
-3. Execute the script below in the top window to get the saved page. See here for more information about the syntax https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension.
+3. Execute the script below in the top window to get the saved page. See here for more information about the syntax https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension. The complete list of options can be found here: https://github.com/gildas-lormeau/SingleFile/blob/master/src/extension/core/bg/config.js.
 ```js
 const { content, title, filename } = await singlefile.getPageData({
   removeHiddenElements: true,
