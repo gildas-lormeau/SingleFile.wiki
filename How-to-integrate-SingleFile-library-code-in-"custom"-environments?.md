@@ -6,6 +6,8 @@
    - in frames and the top window:
      * `lib/single-file-frames.js`
 
+     You can omit it in you don't need to save frames
+
 2. Execute the script below in the top window, before saving the page.
 
    - `lib/single-file.js`
