@@ -30,4 +30,4 @@ const { content, title, filename } = await singlefile.getPageData({
 
 4. You might also need to pass the `fetch` option if you need to bypass CORS or other network security restrictions. The value of this property is a function which implements `fetch`. The `Response` object returned asynchronously by the function must support the properties `status` and `headers`, and the method `arrayBuffer()`.
 
-5. Remember the code is under AGPL and that you must use the same license for your project using this code ;)
+5. Remember the code is under AGPL and that you must use the same license for your project integrating this code ;)
