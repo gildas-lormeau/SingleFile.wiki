@@ -1,4 +1,4 @@
-1. Execute the scripts below ideally before any script.
+1. Execute the scripts below ideally before any other script (e.g. before the HTML document is parsed).
 
    - in the top window:
      * `lib/single-file-bootstrap.js`
