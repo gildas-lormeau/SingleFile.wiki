@@ -1,0 +1,31 @@
+1. Execute the scripts below ideally before any script.
+
+   - in the top window:
+     * `lib/single-file-bootstrap.js`
+
+   - in frames and the top window:
+     * `lib/single-file-frames.js`
+
+2. Execute the script below in the top window, before saving the page.
+
+   - `lib/single-file.js`
+
+3. Execute the script below in the top window. See here for more information about the syntax https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension.
+```js
+const { content, title, filename } = await singlefile.getPageData({
+  removeHiddenElements: true,
+  removeUnusedStyles: true,
+  removeUnusedFonts: true,
+  removeImports: true,
+  removeScripts: true,
+  compressHTML: true,
+  removeAudioSrc: true,
+  removeVideoSrc: true,
+  removeAlternativeFonts: true,
+  removeAlternativeMedias: true,
+  removeAlternativeImages: true,
+  groupDuplicateImages: true
+});
+```
+
+4. You might also need to pass the `fetch` option if you need to bypass CORS restrictions. The value of this property is a function which implements `fetch`.
