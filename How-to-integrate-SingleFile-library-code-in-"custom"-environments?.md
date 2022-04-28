@@ -28,4 +28,4 @@ const { content, title, filename } = await singlefile.getPageData({
 });
 ```
 
-4. You might also need to pass the `fetch` option if you need to bypass CORS restrictions. The value of this property is a function which implements `fetch`.
+4. You might also need to pass the `fetch` option if you need to bypass CORS or other security restrictions. The value of this property is a function which implements `fetch`.
