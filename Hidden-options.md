@@ -17,4 +17,3 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `includeBOM`: include the BOM into the HTML page (boolean)
 - `useLegacyCommentHeader`: use the legacy header "Archive processed by SingleFile" in the comment of saved pages (boolean)
 - `insertMetaNoIndex`: insert the tag `<meta name=robots content=noindex>` in the HTML page
-- `networkTimeout`: delay in milliseconds before considering a resource cannot be downloaded (number)
