@@ -1,9 +1,11 @@
 1. Execute the scripts below ideally before any other script (e.g. before the HTML document is parsed).
 
    - in the top window:
+     * `lib/web/hooks/hooks-web.js`
      * `lib/single-file-bootstrap.js`
 
    - in frames and the top window:
+     * `lib/web/hooks/hooks-frames-web.js`
      * `lib/single-file-frames.js`
 
      You can omit this script in you don't need to save frames.
