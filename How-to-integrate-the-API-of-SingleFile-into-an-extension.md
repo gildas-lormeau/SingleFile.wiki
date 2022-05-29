@@ -35,8 +35,8 @@
     "persistent": false
   },
   "web_accessible_resources": [
-    "lib/web/hooks/hooks-web.js",
-    "lib/web/hooks/hooks-frames-web.js"
+    "lib/single-file-hooks.js",
+    "lib/single-file-hooks-frames.js"
   ],
   "permissions": [
     "activeTab",
