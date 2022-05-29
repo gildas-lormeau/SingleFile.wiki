@@ -11,7 +11,7 @@
       "js": [
         "lib/chrome-browser-polyfill.js",
         "lib/single-file-frames.js",
-        "lib/extension-frames.js"
+        "lib/single-file-extension-frames.js"
       ],
       "all_frames": true,
       "match_about_blank": true
@@ -24,7 +24,7 @@
       "js": [
         "lib/chrome-browser-polyfill.js",
         "lib/single-file-bootstrap.js",
-        "lib/extension-core.js",
+        "lib/single-file-extension-core.js",
         "lib/single-file.js"
       ],
       "all_frames": false
