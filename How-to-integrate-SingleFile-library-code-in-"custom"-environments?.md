@@ -1,7 +1,6 @@
 1. Execute the scripts below ideally before any other script (e.g. before the HTML document is parsed).
 
    - in the top window:
-     * `lib/single-file-hooks.js`
      * `lib/single-file-bootstrap.js`
 
    - in frames and the top window:
