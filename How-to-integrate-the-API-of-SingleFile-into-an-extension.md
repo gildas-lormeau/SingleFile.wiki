@@ -35,7 +35,6 @@
     "persistent": false
   },
   "web_accessible_resources": [
-    "lib/single-file-hooks.js",
     "lib/single-file-hooks-frames.js"
   ],
   "permissions": [
