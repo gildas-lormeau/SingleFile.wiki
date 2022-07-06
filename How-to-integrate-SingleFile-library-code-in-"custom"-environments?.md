@@ -7,7 +7,7 @@
      * `lib/single-file-hooks-frames.js`
      * `lib/single-file-frames.js`
 
-     You can omit this script in you don't need to save frames.
+     You can omit these scripts in you don't need to save frames.
 
 2. Execute the script below in the top window, before saving the page.
 
