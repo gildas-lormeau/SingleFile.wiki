@@ -2,10 +2,10 @@
 
 ## Install
 SingleFile can be installed on:
- - Firefox: https://addons.mozilla.org/firefox/addon/single-file
+ - Firefox: [https://addons.mozilla.org/firefox/addon/single-file](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
  - Chrome: [https://chrome.google.com/extensions/detail/mpiodijhokgodhhofbcjdecpffjipkle
 ](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
- - Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/efnbkdcfmcmnhlkaijjjmhjjgladedno
+ - Microsoft Edge: [https://microsoftedge.microsoft.com/addons/detail/efnbkdcfmcmnhlkaijjjmhjjgladedno](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
 
 You can also download the zip file (https://github.com/gildas-lormeau/SingleFile/archive/master.zip) of the project and install it manually by unzipping it somewhere on your disk and following these instructions:
  - Firefox: [https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/](https://linkify.me/KkQpxFW)
