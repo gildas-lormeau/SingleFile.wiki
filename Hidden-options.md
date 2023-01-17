@@ -16,5 +16,5 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `ignoredBookmarkFolders`: bookmark folder names to ignore when `saveCreatedBookmarks` and `replaceBookmarkURL` are true (array of string)
 - `includeBOM`: include the BOM into the HTML page (boolean)
 - `useLegacyCommentHeader`: use the legacy header "Archive processed by SingleFile" in the comment of saved pages (boolean)
-- `insertMetaNoIndex`: insert the tag `<meta name=robots content=noindex>` in the HTML page
-- `insertMetaCSP`: insert the CSP meta tag
+- `insertMetaNoIndex`: insert the tag `<meta name=robots content=noindex>` in the HTML page (boolean)
+- `insertMetaCSP`: insert the CSP meta tag (boolean)
