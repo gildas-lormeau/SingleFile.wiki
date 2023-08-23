@@ -3,7 +3,6 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `loadDeferredImagesBlockCookies`: block access to `document.cookie` when loading deferred images (boolean)
 - `loadDeferredImagesBlockStorage`: block access to `localStorage` when loading deferred images (boolean)
 - `filenameReplacedCharacters`: array of invalid characters to replace in the filename (array of string)
-- `filenameReplacementCharacter`: replacement character used for the filename (string)
 - `tabMenuEnabled`: display an entry for SingleFile in the context menu of tabs (boolean)
 - `logsEnabled`: display the logs at the bottom left when processing a page (boolean)
 - `progressBarEnabled`: display the progress bar at the top when processing a page (boolean)
