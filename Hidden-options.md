@@ -12,7 +12,6 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `forceWebAuthFlow`: use the web authentication instead of the authentication integrated into the browser to connect to Google Drive (boolean)
 - `extractAuthCode`: extract automatically the authorization code for authentication on Google Drive (boolean)
 - `saveFavicon`: save the favicon of the page (boolean)
-- `ignoredBookmarkFolders`: bookmark folder names to ignore when `saveCreatedBookmarks` and `replaceBookmarkURL` are true (array of string)
 - `includeBOM`: include the BOM into the HTML page (boolean)
 - `useLegacyCommentHeader`: use the legacy header "Archive processed by SingleFile" in the comment of saved pages (boolean)
 - `insertMetaNoIndex`: insert the tag `<meta name=robots content=noindex>` in the HTML page (boolean)
