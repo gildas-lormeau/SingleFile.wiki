@@ -1,7 +1,7 @@
 Some options can be changed only by exporting the settings and editing the JSON file in a text editor and importing the modified settings. Note that the settings can be imported and exported only via the options page of SingleFile. Here is the list of these options with a short description.
 
 - `loadDeferredImagesBlockCookies`: block access to `document.cookie` when loading deferred images (boolean)
-- `loadDeferredImagesBlockStorage`: block access to `localStorage` when loading deferred images (boolean)
+- `loadDeferredImagesBlockStorage`: block access to `localStorage` and `indexedDB` when loading deferred images (boolean)
 - `filenameReplacedCharacters`: array of invalid characters to replace in the filename (array of string)
 - `tabMenuEnabled`: display an entry for SingleFile in the context menu of tabs (boolean)
 - `logsEnabled`: display the logs at the bottom left when processing a page (boolean)
