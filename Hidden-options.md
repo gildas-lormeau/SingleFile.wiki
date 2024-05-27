@@ -18,3 +18,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `insertMetaCSP`: insert the CSP meta tag (boolean)
 - `processInForeground`: always process pages in foreground (boolean), `maxParallelWorkers` will be automatically set to `1` when set to `true`
 - `delayBeforeProcessing`: a delay in seconds to wait before processing the page (number)
+- `blockAlternativeImages`: empty the value of all `srcset` attributes found in the page  (boolean)
