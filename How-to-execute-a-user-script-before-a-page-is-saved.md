@@ -25,6 +25,7 @@ addEventListener("single-file-on-before-capture-request", async event => {
   }
 });
 ```
+You can also get and set the options via the `detail` property of the `single-file-on-before-capture-request` and `single-file-on-before-capture-response` events respectively.
 
 4. Listen to the custom event `single-file-on-after-capture-request` in the user script to execute a script after the page is processed by SingleFile.
 ```js
