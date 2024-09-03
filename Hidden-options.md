@@ -20,3 +20,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `delayBeforeProcessing`: a delay in seconds to wait before processing the page (number)
 - `blockAlternativeImages`: empty the value of all `srcset` attributes found in the page  (boolean)
 - `resolveLinks`: resolve link URLs to absolute URLs (boolean)
+- `groupDuplicateStylesheets`: Group duplicate inline stylesheets into a single stylesheet in order to reduce the size of the page (boolean)
