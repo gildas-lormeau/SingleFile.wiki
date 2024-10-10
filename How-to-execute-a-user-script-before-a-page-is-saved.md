@@ -25,7 +25,7 @@ addEventListener("single-file-on-before-capture-request", async event => {
   }
 });
 ```
-You can also get and set the options via the `detail` property of the `single-file-on-before-capture-request` and `single-file-on-before-capture-response` events.
+You can also get and set the options via the `detail` property of the `single-file-on-before-capture-request` and `single-file-on-before-capture-response` events. If the `detail` value is tainted (e.g. in Firefox), you should dispatch the `single-file-user-script-init` event with `{ detail: "jsonDetail" }` as option. Then, you have to handle the `detail` value as a JSON string (instead of an object).
 
 4. Listen to the custom event `single-file-on-after-capture-request` in the user script to execute a script after the page is processed by SingleFile.
 ```js
