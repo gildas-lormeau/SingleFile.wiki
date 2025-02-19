@@ -22,3 +22,8 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `blockAlternativeImages`: empty the value of all `srcset` attributes found in the page  (boolean)
 - `resolveLinks`: resolve link URLs to absolute URLs (boolean)
 - `groupDuplicateStylesheets`: Group duplicate inline stylesheets into a single stylesheet in order to reduce the size of the page (boolean)
+- `infobarPositionAbsolute`: Position the toolbar in absolute position instead of fixed position (boolean)
+- `infobarPositionTop`: Top position of the toolbar (string)
+- `infobarPositionRight`: Right position of the toolbar (string)
+- `infobarPositionBottom`: Bottom position of the toolbar (string)
+- `infobarPositionLeft`: Left position of the toolbar (string)
