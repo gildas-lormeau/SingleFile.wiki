@@ -28,3 +28,4 @@ Some options can be changed only by exporting the settings and editing the JSON 
 - `infobarPositionRight`: Right position of the toolbar (string)
 - `infobarPositionBottom`: Bottom position of the toolbar (string)
 - `infobarPositionLeft`: Left position of the toolbar (string)
+- `removeNoScriptTags`: remove noscript tags from the page (boolean)
