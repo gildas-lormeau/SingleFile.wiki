@@ -1,0 +1,150 @@
+# Template variables
+
+The template variables are used to customize the infobar content or the file name of a saved page. They help to insert dynamic values like the save date or the page title.
+
+You can limit the length of a dynamic value by adding `[<maxByteSize>]` or `[<maxCharSize>ch]` just after the variable name. The `maxByteSize` value is the maximum length of the value in bytes (e.g. `{page-title}[20]` to limit the title to 20 bytes). The `maxCharSize` value is the maximum length in characters (e.g. `{page-title}[10ch]` to limit the title to 10 characters).
+
+ - `{navigator-language}`: the language of the browser
+ - `{page-title}`: the title of the page
+ - `{page-heading}`: the content of the H1 tag in the page
+ - `{page-language}`: the language of the page
+ - `{page-description}`: the description of the page
+ - `{page-author}`: the author of the page
+ - `{page-creator}`: the creator of the page
+ - `{page-publisher}`: the publisher of the page
+ - `{datetime-iso}`: the save date and time in the ISO format (e.g. `2018-09-15T22_38_26_317Z`)
+ - `{datetime-utc}`: the save date and time in UTC format (e.g. `Sat, 15 Sep 2018 22_38_26 GMT`)
+ - `{datetime-locale}`: the localized value of the date and time (e.g. `9_16_2018, 12_54_31 AM`)
+ - `{date-iso}`: the save date in the ISO format (e.g. `2018-09-15`)
+ - `{date-locale}`: the localized value of the save date (e.g. `16_09_2018`)
+ - `{time-iso}`: the save time in the ISO format (e.g. `22_38_26_317`)
+ - `{time-locale}`: the localized value of the save time (e.g. `00_38_26`)
+ - `{time-ms}`: the save time is ms since the Unix Epoch (e.g. 1563582018000)
+ - `{day-utc}`: the day of the save date in UTC format (e.g. `15`)
+ - `{day-locale}`: the localized value of the day (e.g. `15`)
+ - `{month-utc}`: the month of the save date in UTC format (e.g. `09`)
+ - `{month-locale}`: the localized value of the month (e.g. `09`)
+ - `{year-utc}`: the year of the save date in UTC format (e.g. `2018`)
+ - `{year-locale}`: the localized value of the year (e.g. `2018`)
+ - `{hours-utc}`: the hour of the save date in UTC format (e.g. `20`)
+ - `{hours-locale}`: the localized value of the hour (e.g. `22`)
+ - `{minutes-utc}`: the minutes of the save date in UTC format (e.g. `38`)
+ - `{minutes-locale}`: the localized value of the minutes (e.g. `38`)
+ - `{seconds-utc}`: the seconds of the save date in UTC format (e.g. `31`)
+ - `{seconds-locale}`: the localized value of the seconds (e.g. `31`)
+ - `{visit-datetime-iso}`: the visit date and time in the ISO format (e.g. `2018-09-15T22_38_26_317Z`)
+ - `{visit-datetime-utc}`: the visit date and time in UTC format (e.g. `Sat, 15 Sep 2018 22_38_26 GMT`)
+ - `{visit-datetime-locale}`: the localized value of the date and time (e.g. `9_16_2018, 12_54_31 AM`)
+ - `{visit-date-iso}`: the visit date in the ISO format (e.g. `2018-09-15`)
+ - `{visit-date-locale}`: the localized value of the visit date (e.g. `16_09_2018`)
+ - `{visit-time-iso}`: the visit time in the ISO format (e.g. `22_38_26_317`)
+ - `{visit-time-locale}`: the localized value of the visit time (e.g. `00_38_26`)
+ - `{visit-time-ms}`: the visit time is ms since the Unix Epoch (e.g. 1563582018000)
+ - `{visit-day-utc}`: the day of the visit date in UTC format (e.g. `15`)
+ - `{visit-day-locale}`: the localized value of the day (e.g. `15`)
+ - `{visit-month-utc}`: the month of the visit date in UTC format (e.g. `09`)
+ - `{visit-month-locale}`: the localized value of the month (e.g. `09`)
+ - `{visit-year-utc}`: the year of the visit date in UTC format (e.g. `2018`)
+ - `{visit-year-locale}`: the localized value of the year (e.g. `2018`)
+ - `{visit-hours-utc}`: the hour of the visit date in UTC format (e.g. `20`)
+ - `{visit-hours-locale}`: the localized value of the hour (e.g. `22`)
+ - `{visit-minutes-utc}`: the minutes of the visit date in UTC format (e.g. `38`)
+ - `{visit-minutes-locale}`: the localized value of the minutes (e.g. `38`)
+ - `{visit-seconds-utc}`: the seconds of the visit date in UTC format (e.g. `31`)
+ - `{visit-seconds-locale}`: the localized value of the seconds (e.g. `31`)
+ - `{url-href}`: the URL of the page (e.g. `http://example.com/category/index.html`)
+ - `{url-href-digest-sha-1}`: the SHA-1 hash value of the URL of the page (e.g. 4b826844d9f5c128533e4ff14d746334f3ac9e00) (note: only supported in filename, not infobar)
+ - `{url-href-flat}`: the URL of the page with replaced slashes (e.g. `http__example.com_category_index.html`)
+ - `{url-pathname}`: the path name of the URL (e.g. `category/index.html`)
+ - `{url-pathname-flat}`: the path name of the URL with replaced slashes (e.g. `category_index.html`)
+ - `{url-last-segment}`: the last part of the pathname (without the extension) or the host if not found (e.g. `index`)
+ - `{url-protocol}`: the protocol of the URL (e.g. `https`)
+ - `{url-host}`: the host name + the port of the URL (e.g. `example.com_8080`)
+ - `{url-hostname}`: the host name of the URL (e.g. `example.com`)
+ - `{url-hostname-suffix}`: the suffix of the host name of the URL (e.g. `com`)
+ - `{url-hostname-domain}`: the domain of the host name of the URL (e.g. `example`)
+ - `{url-hostname-root}`: the root of the host name of the URL (e.g. `example.com`)
+ - `{url-hostname-subdomains}`: the sub-domains of the host name of the URL (e.g. `sub` for `sub.example.com`), `www` is ignored
+ - `{url-port}`: the port of the URL (e.g. `8080`)
+ - `{url-username}`: the user name of the URL (e.g. `john_doe`)
+ - `{url-password}`: the password of the URL (e.g. `qwerty123`)
+ - `{url-search}`: the search string of the URL (e.g. `order=ascending`)
+ - `{url-hash}`: the hash of the URL (e.g. `chapter-2`)
+ - `{url-referrer}`: the URI of the page that `linked` to the page (e.g. `http://example.com`)
+ - `{url-referrer-flat}`: the URI of the page that `linked` to the page with slashed replaced (e.g. `http_example.com`)
+ - `{url-original}`: the original URL of the page (e.g. `http://example.com/index.html`)
+ - `{bookmark-pathname}`: the path name of the newly created bookmark (e.g. `My Bookmarks/Last Month`) when the option `Bookmarks > save the page of a newly created bookmark` is enabled
+ - `{bookmark-pathname-flat}`: the path name of the newly created bookmark with replaced slashes (e.g. `My Bookmarks_Last Month`) when the option `Bookmarks > save the page of a newly created bookmark` is enabled
+ - `{tab-id}`: the unique identifier of the tab (e.g. `326`)
+ - `{tab-index}`: the index of the tab in the window (e.g. `1`)
+ - `{digest-sha-256}`: the SHA-256 hash value of the entire page content (e.g. e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) (note: only supported in filename, not infobar)
+ - `{digest-sha-384}`: the SHA-384 hash value of the entire page content (note: only supported in filename, not infobar)
+ - `{digest-sha-512}`: the SHA-512 hash value of the entire page content (note: only supported in filename, not infobar)
+ - `{profile-name}`: the name of the profile used to save the page
+ - `{filename-extension}`: the extension of the filename depending on the file format (i.e. `html`, `u.zip.html`, `zip.html`, `zip`)
+ - `{save-action}`: the action used to save the page (i.e. `page`, `selection`)
+ - `{options-json}`: the JSON representation of the options used to save the page. Each property name is written in camel case (e.g. `blockScripts`)
+ - `{options-text}`: the text representation of the options used to save the page. The text representation is formatted with a list of options and their values separated by a line break (e.g. `saveRawPage: false\includeInfobar: true...`)
+
+# Template functions
+
+The template functions are used to format values in the template or to insert values depending on parameters.
+
+The syntax of a function call is `%function-name<parameter>`. You can pass multiple parameters separated with a pipe character (e.g. `%function-name<parameter1|parameter2>`). Like the template variables, you can limit the length of a dynamic value by adding `[<maxByteSize>]` or `[<maxCharSize>ch]` just after the function name.
+
+ - `%if-empty<value|default>`: returns the default value if value is empty (e.g. `%if-empty<{page-title}|Untitled>` to return `Untitled` if the page title is empty). You also can pass multiple values separated with a pipe character (e.g. `%if-empty<{page-title}|{page-heading}|Untitled>` to return the page heading if not empty, the page title if not empty or `Untitled` if both are empty).
+ - `%if-not-empty<value|default>`: returns the default value if value is not empty (e.g. `%if-not-empty<{page-title}({page-title})>` to return the page title surrounded by parentheses if the page title is not empty). You also can pass multiple values separated like with the function %if-empty.
+ - `%if-equals<value|expected|trueValue|falseValue>`: returns the trueValue if value equals expected or the falseValue otherwise (e.g. `%if-equals<{page-title}|Untitled|{page-heading}|{page-title}>` to return the page heading if the page title equals `Untitled` or the page title otherwise).
+ - `%if-not-equals<value|expected|trueValue|falseValue>`: returns the trueValue if value does not equal expected or the falseValue otherwise (e.g. `%if-not-equals<{page-title}|Untitled|{page-title}|{page-heading}>` to return the page title if the page title does not equal `Untitled` or the page heading otherwise).
+ - `%if-contains<value|expected|trueValue|falseValue>`: returns the trueValue if value contains expected or the falseValue otherwise (e.g. `%if-contains<{page-title}|Untitled|{page-heading}|{page-title}>` to return the page heading if the page title contains `Untitled` or the page title otherwise).
+ - `%if-not-contains<value|expected|trueValue|falseValue>`: returns the trueValue if value does not contain expected or the falseValue otherwise (e.g. `%if-not-contains<{page-title}|Untitled|{page-title}|{page-heading}>` to return the page title if the page title does not contain `Untitled` or the page heading otherwise).
+ - `%substring<value|start|end>`: returns a substring of the value (e.g. `%substring<{page-title}|0|20>` to return the first 20 characters of the page title, `%substring<{page-title}|5>` to return the page title without the first 5 characters).
+ - `%lowercase<value>`: returns the value in lowercase (e.g. `%lowercase<{page-title}>` to return the page title in lowercase).
+ - `%uppercase<value>`: returns the value in uppercase (e.g. `%uppercase<{page-title}>` to return the page title in uppercase).
+ - `%capitalize<value>`: returns the value with the first letter in uppercase (e.g. `%capitalize<{page-title}>` to return the page title with the first letter in uppercase).
+ - `%replace<value|search|replacement>`: returns the value with all search values replaced by replacement (e.g. `%replace<{page-title}| |_>` to replace all spaces by underscores in the page title).
+ - `%repeat<value|count>`: returns the value repeated count times (e.g. `%repeat<{page-title}|3>` to repeat the page title 3 times).
+ - `%index-of<value|search|fromIndex>`: returns the index of the first occurrence of search in value (e.g. `%index-of<{page-title}|`Title`>` to return the index of the first occurrence of the string `Title` in page-title).
+ - `%last-index-of<value|search|fromIndex>`: returns the index of the last occurrence of search in value (e.g. `%last-index-of<{page-title}|`Title`>` to return the index of the last occurrence of the string `Title` in page-title).
+ - `%length<value>`: returns the length of the value (e.g. `%length<{page-title}>` to return the length of the page title).
+ - `%trim<value>`: returns the value with all leading and trailing whitespace removed (e.g. `%trim<{page-title}>` to remove all leading and trailing whitespace in the page title).
+ - `%trim-left<value>`: returns the value with all leading whitespace removed (e.g. `%trim-left<{page-title}>` to remove all leading whitespace in the page title).
+ - `%trim-right<value>`: returns the value with all trailing whitespace removed (e.g. `%trim-right<{page-title}>` to remove all trailing whitespace in the page title).
+ - `%pad-left<value|length|pad>`: returns the value with pad added to the left side so as to make the length of the value equal to length (e.g. `%pad-left<{page-title}|20|_>` to add underscores to the left side of the page title so as to make its length equal to 20).
+ - `%pad-right<value|length|pad>`: returns the value with pad added to the right side so as to make the length of the value equal to length (e.g. `%pad-right<{page-title}|20|_>` to add underscores to the right side of the page title so as to make its length equal to 20).
+ - `%url-search-name<index>`: the name of the search parameter at the specified index (e.g. `%url-search-name<0>` for the name of the first search parameter)
+ - `%url-search-value<index>`: the value of the search parameter at the specified index (e.g. `%url-search-value<0>` for the value of the first search parameter)
+ - `%url-search-named-value<name>`: the value of the search parameter with the specified name (e.g. `%url-search-named-value<id>` for the value of the search parameter `id`)
+ - `%url-segment<index>`: the segment of the pathname at the specified index (e.g. `%url-segment<0>` for the first segment of the pathname)
+ - `%url-hostname-subdomain<index>`: the subdomain of the hostname at the specified index (e.g. `%url-hostname-subdomain<0>` for the first subdomain of the hostname)
+ - `%stringify<value>`: the string representation of the specified value (e.g. `%stringify<{page-title}>` for the string representation of the page title)
+ - `%encode-uri<value>`: the URI-encoded representation of the specified value (e.g. `%encode-uri<{page-title}>` for the URI-encoded representation of the page title)
+ - `%decode-uri<value>`: the URI-decoded representation of the specified value (e.g. `%decode-uri<{page-title}>` for the URI-decoded representation of the page title)
+ - `%encode-uri-component<value>`: the URI-encoded representation of the specified value (e.g. `%encode-uri-component<{page-title}>` for the URI-encoded representation of the page title)
+ - `%decode-uri-component<value>`: the URI-decoded representation of the specified value (e.g. `%decode-uri-component<{page-title}>` for the URI-decoded representation of the page title)
+ - `%encode-base64<value>`: the base64-encoded representation of the specified value (e.g. `%encode-base64<{page-title}>` for the base64-encoded representation of the page title)
+ - `%decode-base64<value>`: the base64-decoded representation of the specified value (e.g. `%decode-base64<{page-title}>` for the base64-decoded representation of the page title)
+ - `%page-element-text<selector>`: the text content of the first element matching the specified selector (e.g. `%page-element-text<h1>` for the text content of the first H1 element)
+ - `%page-element-attribute<selector|attribute>`: the value of the specified attribute of the first element matching the specified selector (e.g. `%page-element-attribute<h1|class>` for the class attribute of the first H1 element)
+ - `%date-locale<locales>`: the localized value of the date and time (e.g. `%date-locale<en-US>` for the date and time in the US English format)
+ - `%time-locale<locales>`: the localized value of the time (e.g. `%time-locale<en-US>` for the time in the US English format)
+ - `%datetime-locale<locales>`: the localized value of the date and time (e.g. `%datetime-locale<en-US>` for the date and time in the US English format)
+ - `%datetime-custom<locale|year|month|day|weekday|hour|minute|second|hour12|time-zone|fractional-seconds-digits|time-zone-name|era|locale-matcher>`: the date and time formatted according to the specified locale and options. See below for the list of options. You can pass (space character) as a value to use the default value for an option. You can also omit options at the end of the list. For example, to format the date and time in the US English format with the year, day, and weekday, you can use `%datetime-custom<en-US|numeric| |numeric| |numeric>`.
+   - locale: the locale to use as a BCP 47 language tag (e.g. `en-US`)
+   - year: the year format (i.e. `numeric`, `2-digit`)
+   - month: the month format (i.e. `numeric`, `2-digit`, `narrow`, `short`, `long`)
+   - day: the day format (i.e. `numeric`, `2-digit`)
+   - weekday: the weekday format (i.e. `narrow`, `short`, `long`)
+   - hour: the hour format (i.e. `numeric`, `2-digit`)
+   - minute: the minute format (i.e. `numeric`, `2-digit`)
+   - second: the second format (i.e. `numeric`, `2-digit`)
+   - hour12: whether to use 12-hour time (i.e. `true`, `false`)
+   - time-zone: the time zone of the IANA Time Zone Database (e.g. `UTC`, `GMT`, `EST`, `PST`, `America/New_York`)
+   - fractional-seconds-digits: the number of fractional second digits (i.e. `1` to `3`)
+   - time-zone-name: the time zone name format (i.e. `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric`, `longGeneric`)
+   - day-period: the day period (i.e. `narrow`, `short`, `long`)
+   - era: the era (i.e. `narrow`, `short`, `long`)
+   - locale-matcher: the locale matcher (e.g. `lookup`, `best fit`)
+   - You can find more information about the options in the [DateTimeFormat](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) constructor documentation.
+ - `%option-value<key>`: the value of the specified option (e.g. `%option-value<displayInfobar>` for the value of the `displayInfobar` option)
+
