@@ -1,4 +1,4 @@
-Minimum working example (see https://github.com/gildas-lormeau/single-file-cli/issues/180#issuecomment-3531128360)
+Minimum working example (see https://github.com/gildas-lormeau/single-file-cli/discussions/181#discussioncomment-14970620)
 
 ```js
 import puppeteer from "puppeteer";
