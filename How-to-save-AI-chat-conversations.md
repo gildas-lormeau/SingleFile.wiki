@@ -19,7 +19,7 @@ This solution also works on the pages which scroll the whole window, like a disc
 
 This script expands the scrollable areas of the page just before saving it, waits for the site to display all the content, and restores the page afterwards. It is not written for a particular website.
 
-It only helps when the conversation is displayed in a scrollable area inside the page, which is the case of ChatGPT and DeepSeek. It does nothing on a page which scrolls the whole window, like X or Instagram. On these pages, the height of the window is the only thing that matters, and a user script cannot change it. Use the solution above instead.
+It only helps when the conversation is displayed in a scrollable area inside the page, which is the case of ChatGPT and DeepSeek. It does nothing on a page which scrolls the whole window, like X. For these pages, see the second script below.
 
 Here are the results I measured, with the same page saved twice, and the number of messages counted in the saved file.
 
@@ -125,6 +125,113 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 
 })();
 ```
+
+## Solution with a user script, for the pages which scroll the whole window
+
+On a page like X, the messages are not in a scrollable area, they are removed from the page while you scroll. The script below replaces the methods used by the page to remove them, scrolls to the end so that all the messages are displayed, and restores the methods afterwards.
+
+**This script only works if it is executed in the page itself.** Install it with a user script manager, with `@grant none`. It does not work with the option `--browser-script` of the CLI, because these scripts are executed in a separate environment where the modifications are invisible to the page.
+
+I saved a discussion thread of 252 replies on X with the default size of the window. 5 messages were saved without the script, and 129 with it.
+
+```js
+// ==UserScript==
+// @name         Keep the messages removed while scrolling
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
+// @description  [SingleFile] Prevent the page from removing the messages, and scroll to display them all
+// @author       Gildas Lormeau
+// @match        *://x.com/*
+// @grant        none
+// ==/UserScript==
+
+
+(() => {
+
+  const ITEM_SELECTOR = "article";
+  const SCROLL_STEP_RATIO = 0.8;
+  const SCROLL_DELAY = 800;
+  const STABLE_ROUNDS = 15;
+  const MAX_STEPS = 600;
+  const MAX_DURATION = 120000;
+
+  const ORIGINALS_PROPERTY = "_singleFile_keptMethods";
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+
+  addEventListener("single-file-on-before-capture-request", event => {
+    event.preventDefault();
+    expandPage()
+      .catch(() => restore())
+      .finally(() => dispatchEvent(new CustomEvent("single-file-on-before-capture-response")));
+  });
+
+  addEventListener("single-file-on-after-capture-request", () => restore());
+
+  function isMessage(node) {
+    return node && node.nodeType == 1 &&
+      (node.matches(ITEM_SELECTOR) || node.querySelector(ITEM_SELECTOR));
+  }
+
+  function patch() {
+    if (globalThis[ORIGINALS_PROPERTY]) {
+      return;
+    }
+    const originals = globalThis[ORIGINALS_PROPERTY] = {
+      removeChild: Node.prototype.removeChild,
+      remove: Element.prototype.remove,
+      replaceChild: Node.prototype.replaceChild
+    };
+    Node.prototype.removeChild = function (child) {
+      return isMessage(child) ? child : originals.removeChild.call(this, child);
+    };
+    Element.prototype.remove = function () {
+      if (!isMessage(this)) {
+        originals.remove.call(this);
+      }
+    };
+    Node.prototype.replaceChild = function (newChild, oldChild) {
+      return isMessage(oldChild) ? oldChild : originals.replaceChild.call(this, newChild, oldChild);
+    };
+  }
+
+  function restore() {
+    const originals = globalThis[ORIGINALS_PROPERTY];
+    if (originals) {
+      Node.prototype.removeChild = originals.removeChild;
+      Element.prototype.remove = originals.remove;
+      Node.prototype.replaceChild = originals.replaceChild;
+      delete globalThis[ORIGINALS_PROPERTY];
+    }
+  }
+
+  function wait(delay) {
+    return new Promise(resolve => setTimeout(resolve, delay));
+  }
+
+  async function expandPage() {
+    patch();
+    const deadline = Date.now() + MAX_DURATION;
+    let stableRounds = 0;
+    let previousCount = -1;
+    scrollTo(0, 0);
+    await wait(SCROLL_DELAY);
+    for (let step = 0; step < MAX_STEPS && stableRounds < STABLE_ROUNDS && Date.now() < deadline; step++) {
+      scrollBy(0, innerHeight * SCROLL_STEP_RATIO);
+      await wait(SCROLL_DELAY);
+      const count = document.querySelectorAll(ITEM_SELECTOR).length;
+      stableRounds = count == previousCount ? stableRounds + 1 : 0;
+      previousCount = count;
+    }
+    scrollTo(0, 0);
+    await wait(SCROLL_DELAY);
+  }
+
+})();
+```
+
+Adapt `ITEM_SELECTOR` to the website. It must select the messages, and nothing else. Do not remove the selector to protect everything: I tried it on X and the page stopped working, only 5 messages were saved.
+
+After the page is saved, the messages are still all displayed. Reload the page to display it normally again.
 
 ## Notes
 
