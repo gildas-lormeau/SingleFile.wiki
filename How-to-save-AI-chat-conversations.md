@@ -13,6 +13,8 @@ Make the window tall enough to display the whole conversation. The site then kee
 
 Be careful, a value that is too small is not a partial solution. It saves a different part of the conversation, and it can drop messages that would have been saved otherwise. The value must be large enough for the whole conversation. Count around 1500 pixels per message.
 
+This solution also works on the pages which scroll the whole window, like a discussion thread on X. Increase the height until the number of saved messages stops growing. On a thread of 252 replies, I saved 19 replies with the default window, 141 with `--browser-device-height=4000`, 249 with `8000` and 252 with `16000`. The file was 7.6 MB with `8000`.
+
 ## Solution with a user script
 
 This script expands the scrollable areas of the page just before saving it, waits for the site to display all the content, and restores the page afterwards. It is not written for a particular website.
@@ -130,4 +132,4 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
  * A single wait is not enough. On a conversation of 42 messages, the messages appeared progressively, 10 then 20 then 30 then 40 then 42, over about ten rounds.
  * The script expands every scrollable area it finds, not only the conversation. On a page with an infinite list, it will keep loading content until the timeout is reached.
  * The styles are restored when the page is processed. The page is left in the state it had before saving.
- * Be careful with infinite lists in general. A very tall window makes the site load a lot of content. Saving a timeline on X with `--browser-device-height=60000` produced a file of 71 MB, which is difficult to open.
+ * A conversation and a thread have an end, an infinite list does not. On a discussion thread, the number of saved messages stops growing and the file stays reasonable. On a timeline, the site keeps loading as long as the window is tall. Saving a profile timeline on X with `--browser-device-height=60000` produced 683 messages in a file of 71 MB, which is difficult to open. Increase the height progressively instead of using a very large value directly.
