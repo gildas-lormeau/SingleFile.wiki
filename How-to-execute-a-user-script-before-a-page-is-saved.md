@@ -109,3 +109,5 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 ```
 
 * This script displays the page in reader mode (with [readability.js](https://github.com/mozilla/readability)) just before saving it: https://gist.github.com/gildas-lormeau/963f363bce2a7bdb53b46ec74e11bf5c
+
+* This script expands the scrollable areas of the page so that conversations and long lists are saved entirely. It is useful on sites like ChatGPT or Perplexity, which remove the messages that are scrolled out of view: [How to save AI chat conversations](How-to-save-AI-chat-conversations).
