@@ -15,7 +15,17 @@ Be careful, a value that is too small is not a partial solution. It saves a diff
 
 ## Solution with a user script
 
-This script expands the scrollable areas of the page just before saving it, waits for the site to display all the content, and restores the page afterwards. It is not specific to a website.
+This script expands the scrollable areas of the page just before saving it, waits for the site to display all the content, and restores the page afterwards. It is not written for a particular website.
+
+It only helps when the conversation is displayed in a scrollable area inside the page, which is the case of ChatGPT and DeepSeek. It does nothing on a page which scrolls the whole window, like X or Instagram. On these pages, the height of the window is the only thing that matters, and a user script cannot change it. Use the solution above instead.
+
+Here are the results I measured, with the same page saved twice, and the number of messages counted in the saved file.
+
+| page | without the script | with the script |
+|---|---|---|
+| ChatGPT conversation of 42 messages | 5 | 42 |
+| DeepSeek conversation of 14 messages | 3 | 14 |
+| X profile timeline | 9 | 9 |
 
 See [How to execute a user script before a page is saved](How-to-execute-a-user-script-before-a-page-is-saved) to install it.
 
@@ -76,6 +86,9 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
       if (savedStyles.has(element)) {
         return true;
       }
+      if (element == document.documentElement || element == document.body) {
+        return false;
+      }
       const style = getComputedStyle(element);
       return (style.overflowY == "auto" || style.overflowY == "scroll") &&
         element.scrollHeight > element.clientHeight + MIN_SCROLL_OVERFLOW;
@@ -117,3 +130,4 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
  * A single wait is not enough. On a conversation of 42 messages, the messages appeared progressively, 10 then 20 then 30 then 40 then 42, over about ten rounds.
  * The script expands every scrollable area it finds, not only the conversation. On a page with an infinite list, it will keep loading content until the timeout is reached.
  * The styles are restored when the page is processed. The page is left in the state it had before saving.
+ * Be careful with infinite lists in general. A very tall window makes the site load a lot of content. Saving a timeline on X with `--browser-device-height=60000` produced a file of 71 MB, which is difficult to open.
