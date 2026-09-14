@@ -1,5 +1,5 @@
 1. When using SingleFile as:
- * an extension, enable the hidden option `userScriptEnabled` by exporting the settings from the options page, editing the JSON file, replacing `userScriptEnabled: false` with `userScriptEnabled: true`, and importing the modified file in SingleFile. You will also need to install an extension to store and run user scripts (search "user script" on stores).
+ * an extension, enable the hidden option `userScriptEnabled` in the options editor. Open the options page and click the icon next to the title to open the `Options editor`. If two icons are displayed, the editor is the second one. Replace `"userScriptEnabled": false` with `"userScriptEnabled": true`, then click `Save`. You will also need to install an extension to store and run user scripts (search "user script" on stores).
  * a CLI tool, use the option `--browser-script` to pass script path(s) to SingleFile.
 
 2. Dispatch the custom event `single-file-user-script-init` in the user script.

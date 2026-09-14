@@ -4,6 +4,8 @@ SingleFile saves the page as it is. The messages that are not in the page cannot
 
 This is not something SingleFile can fix on its own. The missing messages are not hidden, they no longer exist in the page. Bringing them back means interacting with the site itself.
 
+The solutions with a user script need one setting. In the extension, the user script API is disabled by default. Open the options page and click the icon next to the title to open the `Options editor`. If two icons are displayed, the editor is the second one. Replace `"userScriptEnabled": false` with `"userScriptEnabled": true`, then click `Save`. You also need an extension to store and run the scripts, search "user script" on the store of your browser. With the CLI there is nothing to enable, pass the script with the option `--browser-script`.
+
 ## Solution without a user script
 
 Make the window tall enough to display the whole conversation. The site then keeps all the messages in the page.
