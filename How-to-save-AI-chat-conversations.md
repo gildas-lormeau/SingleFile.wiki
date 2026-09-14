@@ -233,6 +233,68 @@ Adapt `ITEM_SELECTOR` to the website. It must select the messages, and nothing e
 
 After the page is saved, the messages are still all displayed. Reload the page to display it normally again.
 
+## Solution for the messages clipped to a few lines
+
+Some sites do not remove the messages, they clip them. Google AI Mode does this with your own questions. A long question is displayed on two lines, with a button to expand it. The saved page keeps the text, but it stays clipped, and the button no longer works.
+
+Nothing is lost here. The text is in the file. It is only hidden by CSS.
+
+This script removes the clipping just before the page is saved, and restores it afterwards. Unlike the script above, it works with the option `--browser-script` of the CLI.
+
+I measured it on a Google AI Mode conversation of ten questions. Two of them were clipped to two lines. With the script they are displayed in full, on four and six lines. Nothing else in the page moves.
+
+See [How to execute a user script before a page is saved](How-to-execute-a-user-script-before-a-page-is-saved) to install it.
+
+```js
+// ==UserScript==
+// @name         Expand the clipped messages
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
+// @description  [SingleFile] Display in full the text that the page clips to a few lines
+// @author       Gildas Lormeau
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+
+
+(() => {
+
+  const SELECTOR = "*";
+
+  const savedStyles = new Map();
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+
+  addEventListener("single-file-on-before-capture-request", () => expand());
+
+  addEventListener("single-file-on-after-capture-request", () => restore());
+
+  function expand() {
+    document.querySelectorAll(SELECTOR).forEach(element => {
+      if (getComputedStyle(element).webkitLineClamp != "none") {
+        savedStyles.set(element, element.getAttribute("style"));
+        element.style.setProperty("-webkit-line-clamp", "unset", "important");
+        element.style.setProperty("display", "block", "important");
+        element.style.setProperty("overflow", "visible", "important");
+      }
+    });
+  }
+
+  function restore() {
+    savedStyles.forEach((style, element) => {
+      if (style == null) {
+        element.removeAttribute("style");
+      } else {
+        element.setAttribute("style", style);
+      }
+    });
+    savedStyles.clear();
+  }
+
+})();
+```
+
+The script removes the clipping everywhere in the page, not only on the messages. On a page with a grid of cards, the titles clipped to two lines become longer, and the layout can move. Change `SELECTOR` to limit it to the part of the page you want.
+
 ## Notes
 
  * The script stops as soon as the number of elements in the page stops changing. It also stops after 60 seconds. You can raise `MAX_DURATION` for very long conversations.
