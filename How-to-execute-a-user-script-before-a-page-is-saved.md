@@ -35,7 +35,17 @@ addEventListener("single-file-on-after-capture-request", () => {
 ```
 Like `single-file-on-before-capture-request`, you can call `event.preventDefault()` and dispatch the custom event `single-file-on-after-capture-response` if the listener is an `async` function.
 
-5. Examples
+5. Good to know
+
+* Hidden elements are removed from the saved page when the option "HTML content > remove hidden elements" is enabled (the default). Two kinds of hidden elements are kept anyway:
+  * the content of a `<details>` element, even when it is closed,
+  * a `popover` element or a `<dialog>` element with an `id`, when a button of the page refers to it with a `popovertarget` or `commandfor` attribute.
+
+  If your script builds content that must stay hidden until the user opens it (e.g. a dialog or a menu), use one of these elements. Buttons with `popovertarget` or `commandfor` open and close the element without JavaScript, so it also works in the saved page.
+* When the option "Stylesheets > remove unused styles" is enabled (the default), a CSS rule depending on the state of an element is kept if the selector matches without its pseudo-classes. For example, `#toggle:checked ~ .panel { display: block; }` is kept if `#toggle ~ .panel` matches an element. A checkbox and a `<label for="toggle">` can therefore show and hide content in the saved page, even if scripts are removed.
+* With the CLI, the option `--block-scripts` is enabled by default. The scripts of the page are not executed, so clicking on a button of the page from a user script has no effect. Pass `--block-scripts=false` if your user script relies on the scripts of the page (e.g. to expand collapsed content).
+
+6. Examples
 
 * This script removes images from the page just before saving it and restores them after the page is processed.
 ```js
@@ -103,6 +113,42 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
   addEventListener("single-file-on-after-capture-request", () => {
     document.title = title;
+  });
+
+})();
+```
+
+* This script expands the long prompts folded by Google Gemini before saving a conversation. Gemini loads the oldest messages when you scroll up, so scroll to the top of the conversation before saving it (see [#2000](https://github.com/gildas-lormeau/SingleFile/issues/2000)).
+```js
+// ==UserScript==
+// @name         Expand Gemini prompts
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
+// @description  [SingleFile] Expand the folded prompts of a Gemini conversation
+// @author       Gildas Lormeau
+// @match        https://gemini.google.com/*
+// @noframes
+// @grant        none
+// ==/UserScript==
+
+
+(() => {
+
+  const EXPAND_BUTTONS_SELECTOR = "[aria-label=\"Expand\"]";
+  const MAX_DELAY = 2000;
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+
+  addEventListener("single-file-on-before-capture-request", async event => {
+    event.preventDefault();
+    try {
+      document.querySelectorAll(EXPAND_BUTTONS_SELECTOR).forEach(button => button.click());
+      const start = Date.now();
+      while (document.querySelector(EXPAND_BUTTONS_SELECTOR) && Date.now() - start < MAX_DELAY) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    } finally {
+      dispatchEvent(new CustomEvent("single-file-on-before-capture-response"));
+    }
   });
 
 })();
