@@ -297,6 +297,48 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 
 The script removes the clipping everywhere in the page, not only on the messages. On a page with a grid of cards, the titles clipped to two lines become longer, and the layout can move. Change `SELECTOR` to limit it to the part of the page you want.
 
+### Google Gemini
+
+Google Gemini also folds your long prompts, with an "Expand" button. The script above does not work there. Gemini does not clip the text to a number of lines, it limits the height of the prompt and hides what overflows, when the prompt has the class `collapsed`. The script below removes this class just before the page is saved, and adds it back afterwards. It works with the option `--browser-script` of the CLI too.
+
+I measured it on a saved Gemini conversation. The folded prompt was 96 pixels high. Without the class, it is displayed in full, on 1320 pixels. The script above did not find any element to expand in this page.
+
+Gemini loads the oldest messages when you scroll up. Scroll to the top of the conversation before saving it (see [#2000](https://github.com/gildas-lormeau/SingleFile/issues/2000)).
+
+```js
+// ==UserScript==
+// @name         Expand Gemini prompts
+// @namespace    https://github.com/gildas-lormeau/SingleFile
+// @version      1.0
+// @description  [SingleFile] Expand the folded prompts of a Gemini conversation
+// @author       Gildas Lormeau
+// @match        https://gemini.google.com/*
+// @noframes
+// @grant        none
+// ==/UserScript==
+
+
+(() => {
+
+  const FOLDED_CLASS_NAME = "collapsed";
+  const expandedElements = [];
+  dispatchEvent(new CustomEvent("single-file-user-script-init"));
+
+  addEventListener("single-file-on-before-capture-request", () => {
+    document.querySelectorAll(".query-text." + FOLDED_CLASS_NAME).forEach(element => {
+      element.classList.remove(FOLDED_CLASS_NAME);
+      expandedElements.push(element);
+    });
+  });
+
+  addEventListener("single-file-on-after-capture-request", () => {
+    expandedElements.forEach(element => element.classList.add(FOLDED_CLASS_NAME));
+    expandedElements.length = 0;
+  });
+
+})();
+```
+
 ## Notes
 
  * The script stops as soon as the number of elements in the page stops changing. It also stops after 60 seconds. You can raise `MAX_DURATION` for very long conversations.

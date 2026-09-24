@@ -118,41 +118,6 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 })();
 ```
 
-* This script expands the long prompts folded by Google Gemini before saving a conversation, and folds them again after the page is processed. The whole text of a prompt is in the page, Gemini only hides its end with CSS. The script does not rely on the scripts of the page, so it also works with the CLI when `--block-scripts` is enabled. Gemini loads the oldest messages when you scroll up, so scroll to the top of the conversation before saving it (see [#2000](https://github.com/gildas-lormeau/SingleFile/issues/2000)).
-```js
-// ==UserScript==
-// @name         Expand Gemini prompts
-// @namespace    https://github.com/gildas-lormeau/SingleFile
-// @version      1.0
-// @description  [SingleFile] Expand the folded prompts of a Gemini conversation
-// @author       Gildas Lormeau
-// @match        https://gemini.google.com/*
-// @noframes
-// @grant        none
-// ==/UserScript==
-
-
-(() => {
-
-  const FOLDED_CLASS_NAME = "collapsed";
-  const expandedElements = [];
-  dispatchEvent(new CustomEvent("single-file-user-script-init"));
-
-  addEventListener("single-file-on-before-capture-request", () => {
-    document.querySelectorAll(".query-text." + FOLDED_CLASS_NAME).forEach(element => {
-      element.classList.remove(FOLDED_CLASS_NAME);
-      expandedElements.push(element);
-    });
-  });
-
-  addEventListener("single-file-on-after-capture-request", () => {
-    expandedElements.forEach(element => element.classList.add(FOLDED_CLASS_NAME));
-    expandedElements.length = 0;
-  });
-
-})();
-```
-
 * This script displays the page in reader mode (with [readability.js](https://github.com/mozilla/readability)) just before saving it: https://gist.github.com/gildas-lormeau/963f363bce2a7bdb53b46ec74e11bf5c
 
-* This script expands the scrollable areas of the page so that conversations and long lists are saved entirely. It is useful on sites like ChatGPT or Perplexity, which remove the messages that are scrolled out of view: [How to save AI chat conversations](How-to-save-AI-chat-conversations).
+* These scripts save AI chat conversations entirely: [How to save AI chat conversations](How-to-save-AI-chat-conversations). One expands the scrollable areas of the page, for sites like ChatGPT or Perplexity, which remove the messages that are scrolled out of view. Another one expands the long prompts folded by Google Gemini.
