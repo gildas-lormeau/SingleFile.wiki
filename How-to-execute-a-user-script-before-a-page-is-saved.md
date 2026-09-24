@@ -118,7 +118,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 })();
 ```
 
-* This script expands the long prompts folded by Google Gemini before saving a conversation. Gemini loads the oldest messages when you scroll up, so scroll to the top of the conversation before saving it (see [#2000](https://github.com/gildas-lormeau/SingleFile/issues/2000)).
+* This script expands the long prompts folded by Google Gemini before saving a conversation, and folds them again after the page is processed. The whole text of a prompt is in the page, Gemini only hides its end with CSS. The script does not rely on the scripts of the page, so it also works with the CLI when `--block-scripts` is enabled. Gemini loads the oldest messages when you scroll up, so scroll to the top of the conversation before saving it (see [#2000](https://github.com/gildas-lormeau/SingleFile/issues/2000)).
 ```js
 // ==UserScript==
 // @name         Expand Gemini prompts
@@ -134,21 +134,20 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 (() => {
 
-  const EXPAND_BUTTONS_SELECTOR = "[aria-label=\"Expand\"]";
-  const MAX_DELAY = 2000;
+  const FOLDED_CLASS_NAME = "collapsed";
+  const expandedElements = [];
   dispatchEvent(new CustomEvent("single-file-user-script-init"));
 
-  addEventListener("single-file-on-before-capture-request", async event => {
-    event.preventDefault();
-    try {
-      document.querySelectorAll(EXPAND_BUTTONS_SELECTOR).forEach(button => button.click());
-      const start = Date.now();
-      while (document.querySelector(EXPAND_BUTTONS_SELECTOR) && Date.now() - start < MAX_DELAY) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-      }
-    } finally {
-      dispatchEvent(new CustomEvent("single-file-on-before-capture-response"));
-    }
+  addEventListener("single-file-on-before-capture-request", () => {
+    document.querySelectorAll(".query-text." + FOLDED_CLASS_NAME).forEach(element => {
+      element.classList.remove(FOLDED_CLASS_NAME);
+      expandedElements.push(element);
+    });
+  });
+
+  addEventListener("single-file-on-after-capture-request", () => {
+    expandedElements.forEach(element => element.classList.add(FOLDED_CLASS_NAME));
+    expandedElements.length = 0;
   });
 
 })();
