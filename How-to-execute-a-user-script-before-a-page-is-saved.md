@@ -43,7 +43,7 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
   If your script builds content that must stay hidden until the user opens it (e.g. a dialog or a menu), use one of these elements. Buttons with `popovertarget` or `commandfor` open and close the element without JavaScript, so it also works in the saved page.
 * When the option "Stylesheets > remove unused styles" is enabled (the default), a CSS rule depending on the state of an element is kept if the selector matches without its pseudo-classes. For example, `#toggle:checked ~ .panel { display: block; }` is kept if `#toggle ~ .panel` matches an element. A checkbox and a `<label for="toggle">` can therefore show and hide content in the saved page, even if scripts are removed.
-* With the CLI, the option `--block-scripts` is enabled by default. The scripts of the page are not executed, so clicking on a button of the page from a user script has no effect. Pass `--block-scripts=false` if your user script relies on the scripts of the page (e.g. to expand collapsed content).
+* With the CLI, the option `--block-scripts` is enabled by default. It removes the scripts from the saved page, but the scripts of the page still run while the page is loaded, so a user script can click on a button of the page before it is saved. Pass `--block-scripts=false` if the saved page must keep its scripts.
 
 6. Examples
 
