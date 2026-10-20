@@ -120,4 +120,6 @@ Like `single-file-on-before-capture-request`, you can call `event.preventDefault
 
 * This script displays the page in reader mode (with [readability.js](https://github.com/mozilla/readability)) just before saving it: https://gist.github.com/gildas-lormeau/963f363bce2a7bdb53b46ec74e11bf5c
 
+* With the CLI, the [autoconsent](https://github.com/duckduckgo/autoconsent) library can be passed as a user script to dismiss cookie banners: [How to remove cookie banners with the CLI](How-to-remove-cookie-banners-with-the-CLI).
+
 * These scripts save AI chat conversations entirely: [How to save AI chat conversations](How-to-save-AI-chat-conversations). One expands the scrollable areas of the page, for sites like ChatGPT or Perplexity, which remove the messages that are scrolled out of view. Another one expands the long prompts folded by Google Gemini.
