@@ -32,3 +32,4 @@ The options whose name started with `loadDeferredImages` are now named `loadDefe
 - `infobarPositionBottom`: Bottom position of the toolbar (string)
 - `infobarPositionLeft`: Left position of the toolbar (string)
 - `removeNoScriptTags`: remove noscript tags from the page (boolean)
+- `embeddedScript`: JavaScript code inserted at the end of the saved page, e.g. to make the tabs of a page work again once its own scripts have been removed (string). It is kept whatever the other script options say, and it does not run while the page is saved. Write it on a single line, with single quotes rather than double quotes, so that it fits in the value field
