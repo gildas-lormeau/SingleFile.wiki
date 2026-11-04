@@ -5,8 +5,6 @@ The options whose name started with `loadDeferredImages` are now named `loadDefe
 - `loadDeferredContentBlockCookies`: block access to `document.cookie` when loading deferred content (boolean)
 - `loadDeferredContentBlockStorage`: block access to `localStorage` and `indexedDB` when loading deferred content (boolean)
 - `loadDeferredContentMinZoomFactor`: smallest zoom factor used while loading deferred content, between 0 and 1 (number). The page is zoomed out to make the site believe the whole document is on screen, which also shrinks every measurement the site takes at that moment. Raise this to bound that effect, or set it to 1 to load deferred content without zooming out at all. It is 0 by default, which means no limit
-- `filenameReplacedCharacters`: array of invalid characters to replace in the filename (array of string)
-- `filenameReplacementCharacters`: array of valid characters used to replace the invalid characters in `filenameReplacedCharacters`
 - `tabMenuEnabled`: display an entry for SingleFile in the context menu of tabs (boolean)
 - `logsEnabled`: display the logs at the bottom left when processing a page (boolean)
 - `progressBarEnabled`: display the progress bar at the top when processing a page (boolean)
