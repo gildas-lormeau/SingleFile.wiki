@@ -7,13 +7,13 @@
      * `lib/single-file-hooks-frames.js`
      * `lib/single-file-frames.js`
 
-     You can omit these scripts in you don't need to save frames.
+     You can omit these scripts if you don't need to save frames. In that case, pass the option `removeFrames: true` to `singlefile.getPageData()` (see step 3). Without `lib/single-file-frames.js` in the frames, the content of the cross-origin and sandboxed frames cannot be saved, and without this option SingleFile waits 2 seconds for their answers each time a page containing such a frame is saved. Note that `removeFrames: true` also removes the same-origin frames, which SingleFile can otherwise read from the top window.
 
 2. Execute the script below in the top window, before saving the page.
 
    - `lib/single-file.js`
 
-3. Execute the script below in the top window to get the saved page. See here for more information about the syntax https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension. The complete list of options can be found here: https://github.com/gildas-lormeau/SingleFile/blob/master/src/extension/core/bg/config.js.
+3. Execute the script below in the top window to get the saved page. See here for more information about the syntax https://github.com/gildas-lormeau/SingleFile/wiki/How-to-integrate-the-API-of-SingleFile-into-an-extension. The complete list of options can be found here: https://github.com/gildas-lormeau/SingleFile/blob/main/src/core/bg/config.js.
 ```js
 const { content, title, filename } = await singlefile.getPageData({
   removeHiddenElements: true,
