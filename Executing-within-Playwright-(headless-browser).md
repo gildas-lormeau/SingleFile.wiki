@@ -13,7 +13,7 @@ const page = await browser.newPage()
 
 // https://github.com/gildas-lormeau/single-file-cli/blob/v2.0.75/lib/cdp-client.js#L235-L243
 await page.addInitScript({ content: getHookScriptSource() })
-await page.addInitScript({ content: (await getScriptSource({})) + "; window.singlefile = singlefile" })
+await page.addInitScript({ content: await getScriptSource({}, "window.singlefile = singlefile;") })
 
 await page.goto("https://developer.mozilla.org/en-US/")
 await page.waitForTimeout(3000)
