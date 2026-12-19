@@ -19,7 +19,7 @@ This solution also works on the pages which scroll the whole window, like a disc
 
 ## Solution with a user script
 
-This script expands the scrollable areas of the page just before saving it, waits for the site to display all the content, and restores the page afterwards. It is not written for a particular website.
+This script expands the scrollable areas of the page just before saving it and waits for the site to display all the content. It then reduces each area to the height of its content, so that the saved page scrolls like a normal page and has no blank space at the end. It restores the page afterwards. It is not written for a particular website.
 
 It only helps when the conversation is displayed in a scrollable area inside the page, which is the case of ChatGPT and DeepSeek. It does nothing on a page which scrolls the whole window, like X. For these pages, see the second script below.
 
@@ -27,9 +27,11 @@ Here are the results I measured, with the same page saved twice, and the number 
 
 | page | without the script | with the script |
 |---|---|---|
-| ChatGPT conversation of 42 messages | 5 | 42 |
-| DeepSeek conversation of 14 messages | 3 | 14 |
+| ChatGPT conversation of 10 long answers | 3 | 10 |
+| DeepSeek conversation of 13 answers | 2 | 13 |
 | X profile timeline | 9 | 9 |
+
+The ChatGPT and DeepSeek results were measured in December 2026 with the version 1.1 of the script. Update the script if you installed the version 1.0. Since ChatGPT changed its page, the version 1.0 saves only the first messages of a ChatGPT conversation. It also produces a DeepSeek page which cannot be scrolled past the first screen.
 
 See [How to execute a user script before a page is saved](How-to-execute-a-user-script-before-a-page-is-saved) to install it.
 
@@ -37,7 +39,7 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 // ==UserScript==
 // @name         Expand virtualized lists
 // @namespace    https://github.com/gildas-lormeau/SingleFile
-// @version      1.0
+// @version      1.1
 // @description  [SingleFile] Expand scrollable areas to save conversations and lists entirely
 // @author       Gildas Lormeau
 // @match        *://*/*
@@ -83,10 +85,12 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
       }
       previousCount = count;
     }
+    Array.from(savedStyles.keys()).forEach(element => fit(element));
+    await settle();
   }
 
   function findScrollers() {
-    return Array.from(document.querySelectorAll("*")).filter(element => {
+    const candidates = Array.from(document.querySelectorAll("*")).filter(element => {
       if (savedStyles.has(element)) {
         return true;
       }
@@ -97,6 +101,7 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
       return (style.overflowY == "auto" || style.overflowY == "scroll") &&
         element.scrollHeight > element.clientHeight + MIN_SCROLL_OVERFLOW;
     });
+    return candidates.filter(element => !candidates.some(other => other != element && other.contains(element)));
   }
 
   function expand(element, height) {
@@ -107,6 +112,43 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
     element.style.setProperty("min-height", height + "px", "important");
     element.style.setProperty("max-height", "none", "important");
     element.scrollTop = 0;
+  }
+
+  function fit(element) {
+    const expandedHeight = element.style.getPropertyValue("height");
+    element.style.setProperty("height", "0px", "important");
+    element.style.setProperty("min-height", "0px", "important");
+    const contentHeight = Math.min(element.scrollHeight, getFlowHeight(element) || Infinity);
+    const height = contentHeight > 0 ? contentHeight + "px" : expandedHeight;
+    element.style.setProperty("height", height, "important");
+    element.style.setProperty("min-height", height, "important");
+    for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      const overflowY = getComputedStyle(ancestor).overflowY;
+      if (overflowY == "hidden" || overflowY == "clip") {
+        if (!savedStyles.has(ancestor)) {
+          savedStyles.set(ancestor, ancestor.getAttribute("style"));
+        }
+        ancestor.style.setProperty("overflow", "visible", "important");
+      }
+    }
+  }
+
+  function getFlowHeight(element) {
+    const top = element.getBoundingClientRect().top - element.scrollTop;
+    let bottom = top;
+    const visit = parent => {
+      for (const child of parent.children) {
+        const style = getComputedStyle(child);
+        if (style.position != "absolute" && style.position != "fixed") {
+          bottom = Math.max(bottom, child.getBoundingClientRect().bottom);
+          if (style.overflowY == "visible") {
+            visit(child);
+          }
+        }
+      }
+    };
+    visit(element);
+    return Math.ceil(bottom - top + parseFloat(getComputedStyle(element).paddingBottom));
   }
 
   function restore() {
@@ -343,6 +385,8 @@ Gemini loads the oldest messages when you scroll up. Scroll to the top of the co
 
  * The script stops as soon as the number of elements in the page stops changing. It also stops after 60 seconds. You can raise `MAX_DURATION` for very long conversations.
  * A single wait is not enough. On a conversation of 42 messages, the messages appeared progressively, 10 then 20 then 30 then 40 then 42, over about ten rounds.
- * The script expands every scrollable area it finds, not only the conversation. On a page with an infinite list, it will keep loading content until the timeout is reached.
+ * The script expands every scrollable area which is not inside another one, not only the conversation. On a page with an infinite list, it will keep loading content until the timeout is reached.
+ * A scrollable area inside a message is not expanded. It keeps its own scrollbar in the saved page.
+ * In the saved page, the conversation is as tall as its content and the whole page scrolls.
  * The styles are restored when the page is processed. The page is left in the state it had before saving.
  * A conversation and a thread have an end, an infinite list does not. On a discussion thread, the number of saved messages stops growing and the file stays reasonable. On a timeline, the site keeps loading as long as the window is tall. Saving a profile timeline on X with `--browser-device-height=60000` produced 683 messages in a file of 71 MB, which is difficult to open. Increase the height progressively instead of using a very large value directly.
