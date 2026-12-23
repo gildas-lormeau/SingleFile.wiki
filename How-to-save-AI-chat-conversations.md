@@ -381,6 +381,12 @@ Gemini loads the oldest messages when you scroll up. Scroll to the top of the co
 })();
 ```
 
+## Solution with another extension, for ChatGPT only
+
+[Llaquet Single File](https://github.com/AlfredoLlaquet/Llaquet-Single-File) is an extension based on SingleFile and developed by Alfredo Llaquet-Alsina. It scrolls the ChatGPT conversation from the beginning and copies each message while it is displayed. It does not need a user script. It can also save several conversations in a row.
+
+It is available for Firefox and Chrome. It is not published on the stores, see its [README](https://github.com/AlfredoLlaquet/Llaquet-Single-File#readme) to install it. In Firefox, it must be loaded again after each restart.
+
 ## Notes
 
  * The script stops as soon as the number of elements in the page stops changing. It also stops after 60 seconds. You can raise `MAX_DURATION` for very long conversations.
