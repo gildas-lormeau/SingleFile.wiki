@@ -31,7 +31,7 @@ Here are the results I measured, with the same page saved twice, and the number 
 | DeepSeek conversation of 13 answers | 2 | 13 |
 | X profile timeline | 9 | 9 |
 
-The ChatGPT and DeepSeek results were measured in December 2026 with the version 1.1 of the script. Update the script if you installed the version 1.0. Since ChatGPT changed its page, the version 1.0 saves only the first messages of a ChatGPT conversation. It also produces a DeepSeek page which cannot be scrolled past the first screen.
+The ChatGPT and DeepSeek results were measured in December 2026. Update the script if you installed an older version, the current version is 1.2. With the version 1.1, all the messages are in the saved ChatGPT page, but only the first screen is displayed, and the mouse wheel does not always scroll the saved page. With the version 1.0, only the first messages of a ChatGPT conversation are saved, and the saved DeepSeek page cannot be scrolled past the first screen.
 
 See [How to execute a user script before a page is saved](How-to-execute-a-user-script-before-a-page-is-saved) to install it.
 
@@ -39,7 +39,7 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 // ==UserScript==
 // @name         Expand virtualized lists
 // @namespace    https://github.com/gildas-lormeau/SingleFile
-// @version      1.1
+// @version      1.2
 // @description  [SingleFile] Expand scrollable areas to save conversations and lists entirely
 // @author       Gildas Lormeau
 // @match        *://*/*
@@ -116,6 +116,8 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 
   function fit(element) {
     const expandedHeight = element.style.getPropertyValue("height");
+    element.style.setProperty("overscroll-behavior", "auto", "important");
+    element.style.setProperty("overflow", "clip", "important");
     element.style.setProperty("height", "0px", "important");
     element.style.setProperty("min-height", "0px", "important");
     const contentHeight = Math.min(element.scrollHeight, getFlowHeight(element) || Infinity);
@@ -123,12 +125,21 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
     element.style.setProperty("height", height, "important");
     element.style.setProperty("min-height", height, "important");
     for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
-      const overflowY = getComputedStyle(ancestor).overflowY;
-      if (overflowY == "hidden" || overflowY == "clip") {
-        if (!savedStyles.has(ancestor)) {
-          savedStyles.set(ancestor, ancestor.getAttribute("style"));
-        }
+      const style = getComputedStyle(ancestor);
+      const clipsOverflow = style.overflowY == "hidden" || style.overflowY == "clip";
+      const clipsPath = style.clipPath != "none";
+      const clipsPaint = /paint|strict|content/.test(style.contain);
+      if ((clipsOverflow || clipsPath || clipsPaint) && !savedStyles.has(ancestor)) {
+        savedStyles.set(ancestor, ancestor.getAttribute("style"));
+      }
+      if (clipsOverflow) {
         ancestor.style.setProperty("overflow", "visible", "important");
+      }
+      if (clipsPath) {
+        ancestor.style.setProperty("clip-path", "none", "important");
+      }
+      if (clipsPaint) {
+        ancestor.style.setProperty("contain", "none", "important");
       }
     }
   }
@@ -169,6 +180,25 @@ See [How to execute a user script before a page is saved](How-to-execute-a-user-
 
 })();
 ```
+
+## Solution with a bookmarklet
+
+A bookmarklet is a bookmark which contains a script. It runs the same code as the user script above when you click it. It does not need an extension to run user scripts, and the option `userScriptEnabled` can stay disabled.
+
+Create a new bookmark in the bookmarks bar of your browser, and paste the line below as its URL.
+
+```
+javascript:(()=>{const MOUNT_DELAY=500;const STABLE_ROUNDS=4;const HEIGHT_INCREMENT=4e4;const MAX_HEIGHT=4e5;const MAX_DURATION=6e4;const MIN_SCROLL_OVERFLOW=100;const STATE_PROPERTY='_singleFile_expandedLists';const BADGE_TEXT='Expanding the page, please wait';const BADGE_STYLE='position:fixed;top:8px;right:8px;z-index:2147483647;padding:8px 12px;background:#222;color:#fff;font:14px sans-serif;border-radius:4px';const state=globalThis[STATE_PROPERTY];if(state){if(!state.running){restore(state.savedStyles);delete globalThis[STATE_PROPERTY]}return}const savedStyles=new Map;const newState=globalThis[STATE_PROPERTY]={savedStyles:savedStyles,running:true};const badge=document.createElement('div');badge.textContent=BADGE_TEXT;badge.setAttribute('style',BADGE_STYLE);document.documentElement.appendChild(badge);expandAll().catch(()=>{restore(savedStyles);delete globalThis[STATE_PROPERTY]}).finally(()=>{newState.running=false;badge.remove()});async function expandAll(){const deadline=Date.now()+MAX_DURATION;let height=HEIGHT_INCREMENT;let stableRounds=0;let previousCount=-1;while(stableRounds<STABLE_ROUNDS&&Date.now()<deadline){findScrollers().forEach(element=>expand(element,height));await settle();const count=document.querySelectorAll('*').length;if(count==previousCount){stableRounds++}else{stableRounds=0;height=Math.min(height+HEIGHT_INCREMENT,MAX_HEIGHT)}previousCount=count}Array.from(savedStyles.keys()).forEach(element=>fit(element));await settle()}function findScrollers(){const candidates=Array.from(document.querySelectorAll('*')).filter(element=>{if(savedStyles.has(element)){return true}if(element==document.documentElement||element==document.body){return false}const style=getComputedStyle(element);return(style.overflowY=='auto'||style.overflowY=='scroll')&&element.scrollHeight>element.clientHeight+MIN_SCROLL_OVERFLOW});return candidates.filter(element=>!candidates.some(other=>other!=element&&other.contains(element)))}function expand(element,height){if(!savedStyles.has(element)){savedStyles.set(element,element.getAttribute('style'))}element.style.setProperty('height',height+'px','important');element.style.setProperty('min-height',height+'px','important');element.style.setProperty('max-height','none','important');element.scrollTop=0}function fit(element){const expandedHeight=element.style.getPropertyValue('height');element.style.setProperty('overscroll-behavior','auto','important');element.style.setProperty('overflow','clip','important');element.style.setProperty('height','0px','important');element.style.setProperty('min-height','0px','important');const contentHeight=Math.min(element.scrollHeight,getFlowHeight(element)||Infinity);const height=contentHeight>0?contentHeight+'px':expandedHeight;element.style.setProperty('height',height,'important');element.style.setProperty('min-height',height,'important');for(let ancestor=element.parentElement;ancestor;ancestor=ancestor.parentElement){const style=getComputedStyle(ancestor);const clipsOverflow=style.overflowY=='hidden'||style.overflowY=='clip';const clipsPath=style.clipPath!='none';const clipsPaint=/paint|strict|content/.test(style.contain);if((clipsOverflow||clipsPath||clipsPaint)&&!savedStyles.has(ancestor)){savedStyles.set(ancestor,ancestor.getAttribute('style'))}if(clipsOverflow){ancestor.style.setProperty('overflow','visible','important')}if(clipsPath){ancestor.style.setProperty('clip-path','none','important')}if(clipsPaint){ancestor.style.setProperty('contain','none','important')}}}function getFlowHeight(element){const top=element.getBoundingClientRect().top-element.scrollTop;let bottom=top;const visit=parent=>{for(const child of parent.children){const style=getComputedStyle(child);if(style.position!='absolute'&&style.position!='fixed'){bottom=Math.max(bottom,child.getBoundingClientRect().bottom);if(style.overflowY=='visible'){visit(child)}}}};visit(element);return Math.ceil(bottom-top+parseFloat(getComputedStyle(element).paddingBottom))}function restore(styles){styles.forEach((style,element)=>{if(style==null){element.removeAttribute('style')}else{element.setAttribute('style',style)}});styles.clear()}function settle(){return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))).then(()=>new Promise(resolve=>setTimeout(resolve,MOUNT_DELAY)))}})();
+```
+
+ 1. Open the conversation and click the bookmark. A message "Expanding the page, please wait" is displayed at the top right of the page.
+ 2. Wait until this message disappears. It took 6 seconds on a ChatGPT conversation of 10 long answers, and 4 seconds on a DeepSeek conversation of 12 answers.
+ 3. Save the page with SingleFile.
+ 4. Click the bookmark again to restore the page.
+
+Stay on the tab while the message is displayed. If you save the page before the message disappears, the message is saved in the page and the saved page cannot be scrolled.
+
+Unlike the user script, the bookmarklet does nothing by itself. It does not work with the auto-save, with the batch saves or with the CLI.
 
 ## Solution with a user script, for the pages which scroll the whole window
 
